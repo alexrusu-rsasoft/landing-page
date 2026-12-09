@@ -587,48 +587,76 @@
   "callConfirmed": {
     "hero": {
       "eyebrow": "Call confirmed",
-      "title": "You're booked. Let's make this call count.",
-      "subtitle": "Before we talk, take five minutes here. It'll save us both time on the call and help you decide, with real information, whether this is worth pursuing.",
-      "checklistTitle": "Two quick things",
-      "check1": "Add the call to your calendar — the invite is in your inbox now (check spam if you don't see it).",
-      "check2": "Jot down the actual gap you're trying to fill: role, stack, timeline. The more specific, the shorter the call.",
-      "check3": "Something not on this page? Bring it to the call — I'd rather answer it live than have you guess."
+      "title": "You're booked. Here's how to make our call count.",
+      "subtitle": "Watch the short video below, then the answers to the questions most people have. It takes a few minutes and means we spend the call on your team, not the basics."
+    },
+    "inbox": {
+      "title": "Your calendar invite is already on its way",
+      "text": "Can't see it? Sometimes it lands in spam. Here's where to look.",
+      "tabsLabel": "Mail app",
+      "notHere": "Not in your inbox?",
+      "inviteSubject": "Invitation: Call with Alex Rusu",
+      "foundCta": "Found it ✓",
+      "foundDone": "Great, you're on the list.",
+      "gmail": {
+        "name": "Gmail",
+        "inbox": "Inbox",
+        "starred": "Starred",
+        "sent": "Sent",
+        "spam": "Spam",
+        "notSpam": "Report not spam",
+        "tip": "In Gmail, open Spam in the left menu (under \"More\" if you don't see it), open the invite and click \"Report not spam\" so the reminder reaches you too."
+      },
+      "outlook": {
+        "name": "Outlook",
+        "inbox": "Inbox",
+        "sent": "Sent Items",
+        "junk": "Junk Email",
+        "notSpam": "Not junk",
+        "tip": "In Outlook, open the Junk Email folder, select the invite and click \"Not junk\" so the reminder reaches you too."
+      }
+    },
+    "progress": {
+      "label": "Your progress on this page",
+      "booked": "Booked",
+      "invite": "Invite",
+      "video": "Video",
+      "faq": "Questions",
+      "results": "Results",
+      "prep": "Prep",
+      "ready": "Ready",
+      "count": "{{done}} of {{total}}",
+      "doneTitle": "You're ready for our call.",
+      "doneText": "You know what to expect and the invite is in your calendar. See you soon.",
+      "doneTextNoInvite": "You know what to expect. Just make sure the invite is in your calendar, then see you soon."
+    },
+    "steps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3",
+      "step4": "Step 4"
     },
     "welcome": {
-      "eyebrow": "From Alex, before we speak",
-      "p1": "Thanks for booking. I know you're likely still deciding whether this is worth your time, so this page is here to help you find out before the call, not during it.",
-      "p2": "My job on this call isn't to sell you. It's to understand what you actually need and tell you plainly if RSA SOFT is a fit or not.",
-      "p3": "Below you'll find how the call works, the questions people usually ask before booking, and the proof behind what we do. If something's missing, ask it directly on the call."
-    },
-    "expect": {
-      "eyebrow": "On the call",
-      "title": "What actually happens in those 30 minutes",
-      "step1Title": "Your situation",
-      "step1Text": "What you're building, the gap you're trying to fill, and what's blocking you from filling it internally.",
-      "step2Title": "Fit, both ways",
-      "step2Text": "I'll tell you honestly if this matches what we do. If it doesn't, I'll say so instead of stringing the call along.",
-      "step3Title": "A clear next step",
-      "step3Text": "If it's a fit: what a scope call looks like and when you'll see the first profiles. If it's not: no follow-up pressure."
-    },
-    "research": {
-      "eyebrow": "Do your own research",
-      "title": "Don't just take my word for it",
-      "text": "Here's where to verify who you're talking to before the call.",
-      "linkedinTitle": "LinkedIn",
-      "linkedinText": "Company page and work history.",
-      "registryTitle": "Business registry",
-      "registryText": "Verified ranking based on financial performance.",
-      "certTitle": "Verified credentials",
-      "certText": "Certifications, checkable directly with the issuer."
+      "title": "Watch this first, sound on.",
+      "text": "Keep scrolling afterwards for the next steps.",
+      "titleNoVideo": "A note from me before we talk",
+      "textNoVideo": "Read this first, then keep scrolling for the next steps.",
+      "videoTitle": "Welcome from Alex Rusu",
+      "p1": "Thanks for booking. You're probably still deciding whether this is worth your time, so this page is here to help you find out before the call, not during it.",
+      "p2": "My job on the call isn't to sell you anything. It's to understand what your team actually needs and tell you plainly whether RSA SOFT fits or not.",
+      "signatureRole": "Founder, RSA SOFT"
     },
     "faq": {
-      "eyebrow": "Before you ask on the call",
-      "title": "Common questions before we talk",
-      "intro": "Answered here so we don't spend the call on them."
+      "title": "The questions most people have",
+      "intro": "Open the ones that matter to you, so we can skip the basics on the call."
     },
-    "proof": {
-      "eyebrow": "Recent placements",
-      "title": "What this has actually looked like",
+    "results": {
+      "title": "A few results from teams in your position",
+      "intro": "Real engagements, described by industry only: our clients stay confidential.",
+      "testimonialEyebrow": "Client testimonial",
+      "testimonialCaption": "The manager of the automotive project on working with Alex.",
+      "testimonialTitle": "RSA SOFT client testimonial",
+      "durationLabel": "Engagement length",
       "case1Industry": "Banking — Enterprise payments testing",
       "case1Stack": "Angular 18 · Spring Boot · Docker",
       "case1Duration": "4 months",
@@ -640,19 +668,38 @@
       "case3Duration": "9 months",
       "case4Industry": "Automotive — Sales flow & dealer network",
       "case4Stack": "Angular · .NET Core · SQL Server",
-      "case4Duration": "7 months",
-      "durationLabel": "Engagement length",
-      "signatureName": "RSA SOFT",
-      "signatureRole": "Software Staffing Partner",
-      "videoEyebrow": "Client testimonial",
-      "videoCaption": "The manager of the automotive project on working with Alex.",
-      "videoTitle": "RSA SOFT client testimonial"
+      "case4Duration": "7 months"
+    },
+    "beforeCall": {
+      "title": "Before you show up",
+      "intro": "Read this properly. It's the difference between a useful call and a wasted one.",
+      "rule1Title": "Bring the role, not just the headcount",
+      "rule1Text": "Stack, seniority, team language and when the person should start. The more specific you are, the sooner you see matching profiles.",
+      "rule2Title": "Bring whoever decides",
+      "rule2Text": "If someone else signs off on external developers, invite them. Otherwise we end up having the same call twice.",
+      "rule3Title": "Join on time, camera on",
+      "rule3Text": "It's 30 minutes between two people deciding whether to work together. That works best face to face, from a quiet place.",
+      "rule4Title": "Can't make it? Move it",
+      "rule4Text": "The slot is reserved for you. If something comes up, reschedule with the link in your invite instead of just not showing up.",
+      "fitTitle": "Show up if",
+      "fit1": "You need one or more senior developers for an existing team.",
+      "fit2": "Your team works in English or German.",
+      "fit3": "You want a short list of vetted profiles within a week of the call, not a pile of CVs.",
+      "fit4": "You like a transparent model: the developer's rate plus a fixed margin per hour, shown separately on the invoice.",
+      "notFitTitle": "Don't show up if",
+      "notFit1": "You're only collecting quotes to find the lowest hourly rate.",
+      "notFit2": "You want someone to start tomorrow without interviewing them first.",
+      "notFit3": "Nobody on your side has time to interview candidates in the coming weeks.",
+      "notFit4": "You're just curious and have no role to fill yet.",
+      "whyTitle": "Why I'm selective",
+      "whyText": "I only put forward developers I've vetted myself: an introductory interview, a language test in English and German, and reference checks. That takes time, so I only take on teams where it can actually work. If we're not a fit, I'd rather you find out on this page than 30 minutes into the call."
     },
     "footer": {
-      "title": "Still have a question?",
-      "text": "Bring it to the call — or reach me directly before then.",
-      "rescheduleCta": "Need to reschedule or reach me directly?",
-      "rescheduleLink": "Go to contact options"
+      "title": "Still have questions?",
+      "text": "Message me on LinkedIn before the call and I'll get back to you.",
+      "linkedinCta": "Message me on LinkedIn",
+      "rescheduleText": "Need a different time?",
+      "rescheduleLink": "Pick a new slot"
     }
   },
   "careers": {

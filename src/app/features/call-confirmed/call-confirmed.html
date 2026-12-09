@@ -1,255 +1,305 @@
-<section id="hero" class="space-y-8">
-  <h1 class="sr-only">{{ 'meta.callConfirmed' | transloco }}</h1>
+<ng-template #player let-src="src" let-title="title" let-section="section" let-label="label">
+  <div class="aspect-video overflow-hidden rounded-2xl bg-slate-900">
+    <iframe class="h-full w-full" [src]="src" [title]="title" [attr.data-video-section]="section"
+      [attr.data-video-label]="label" frameborder="0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+  </div>
+</ng-template>
 
-  <div class="max-w-3xl space-y-5">
-    <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200">
-      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
-      {{ 'callConfirmed.hero.eyebrow' | transloco }}
-    </div>
+<!-- Headline -->
+<section id="hero" class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center" appTrackSectionView="hero">
+  <div class="space-y-5">
+  <div
+    class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200">
+    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+    {{ 'callConfirmed.hero.eyebrow' | transloco }}
+  </div>
 
-    <h2 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-      {{ 'callConfirmed.hero.title' | transloco }}
+  <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+    {{ 'callConfirmed.hero.title' | transloco }}
+  </h1>
+  <p class="text-base leading-8 text-slate-600 sm:text-lg">
+    {{ 'callConfirmed.hero.subtitle' | transloco }}
+  </p>
+  </div>
+
+  <app-inbox-helper (found)="onInviteFound()" (providerChange)="onMailTab($event)" />
+  <div class="-mt-10 lg:col-span-2" data-progress-step="invite" aria-hidden="true"></div>
+</section>
+
+<!-- Sticky progress: ticks off each step as the visitor scrolls past its end. -->
+<nav class="sticky top-[73px] z-30 -mx-6 mt-10 border-y border-slate-200/70 bg-neutral-50/90 px-6 py-3 backdrop-blur-xl sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
+  [attr.aria-label]="'callConfirmed.progress.label' | transloco" appTrackSectionView="progress">
+  <div class="flex items-center gap-4">
+    <ol class="flex flex-1 items-center gap-1.5 sm:gap-2">
+      @for (step of progressSteps; track step.id; let last = $last) {
+      <li class="flex items-center gap-1.5 sm:gap-2" [class.flex-1]="!last">
+        <a [href]="'#' + step.anchor" (click)="trackProgressClick(step.id)"
+          class="group flex items-center gap-2 rounded-full text-xs font-semibold transition"
+          [class]="isDone(step.id) ? 'text-emerald-700' : 'text-slate-500 hover:text-slate-900'"
+          [attr.aria-label]="('callConfirmed.progress.' + step.id | transloco) + (isDone(step.id) ? ' ✓' : '')">
+          <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full ring-1 transition duration-300"
+            [class]="isDone(step.id) ? 'bg-emerald-500 text-white ring-emerald-500 scale-110' : 'bg-white ring-slate-300'">
+            @if (isDone(step.id)) {
+            <svg viewBox="0 0 24 24" class="h-4 w-4 animate-cta-check" fill="none" stroke="currentColor"
+              stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            } @else {
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+            }
+          </span>
+          <span class="hidden whitespace-nowrap md:inline">{{ 'callConfirmed.progress.' + step.id | transloco }}</span>
+        </a>
+        @if (!last) {
+        <span class="h-0.5 flex-1 rounded-full transition-colors duration-500"
+          [class]="isDone(step.id) ? 'bg-emerald-400' : 'bg-slate-200'"></span>
+        }
+      </li>
+      }
+    </ol>
+    <p class="flex-none text-xs font-semibold tabular-nums" [class]="ready() ? 'text-emerald-700' : 'text-slate-500'"
+      aria-live="polite">
+      {{ ready()
+        ? ('callConfirmed.progress.ready' | transloco)
+        : ('callConfirmed.progress.count' | transloco: { done: doneCount(), total: progressSteps.length }) }}
+    </p>
+  </div>
+</nav>
+
+<!-- Step 1: main video -->
+<section id="welcome" class="mt-14 scroll-mt-32 space-y-6" appTrackSectionView="featured_video">
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
+      {{ 'callConfirmed.steps.step1' | transloco }}
+    </p>
+    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+      {{ (welcomeVideo ? 'callConfirmed.welcome.title' : 'callConfirmed.welcome.titleNoVideo') | transloco }}
     </h2>
-    <p class="text-base leading-8 text-slate-600 sm:text-lg">
-      {{ 'callConfirmed.hero.subtitle' | transloco }}
+    <p class="mt-3 text-base leading-8 text-slate-600">
+      {{ (welcomeVideo ? 'callConfirmed.welcome.text' : 'callConfirmed.welcome.textNoVideo') | transloco }}
     </p>
   </div>
 
-  <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-    <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-      {{ 'callConfirmed.hero.checklistTitle' | transloco }}
-    </h3>
-    <ul class="mt-5 grid gap-4 sm:grid-cols-3">
-      <li class="flex gap-3 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70">
-        <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">1</span>
-        <p class="text-sm leading-6 text-slate-600">{{ 'callConfirmed.hero.check1' | transloco }}</p>
-      </li>
-      <li class="flex gap-3 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70">
-        <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">2</span>
-        <p class="text-sm leading-6 text-slate-600">{{ 'callConfirmed.hero.check2' | transloco }}</p>
-      </li>
-      <li class="flex gap-3 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70">
-        <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">3</span>
-        <p class="text-sm leading-6 text-slate-600">{{ 'callConfirmed.hero.check3' | transloco }}</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="welcome" class="mt-20 scroll-mt-32 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
-  <div class="space-y-4">
-    <p class="text-sm uppercase tracking-[0.32em] text-primary">{{ 'callConfirmed.welcome.eyebrow' | transloco }}</p>
-    <div class="space-y-3 text-base leading-8 text-slate-700">
+  <div class="max-w-4xl rounded-[28px] border border-slate-200 bg-white p-4 shadow-lg shadow-slate-200/70 sm:p-6">
+    @if (welcomeVideo) {
+    <ng-container *ngTemplateOutlet="player; context: { src: welcomeVideo, title: ('callConfirmed.welcome.videoTitle' | transloco), section: 'featured_video', label: 'welcome' }" />
+    } @else {
+    <!-- Until the welcome video is recorded: Alex's written welcome. -->
+    <div class="space-y-3 p-2 text-base leading-8 text-slate-700 sm:p-4">
       <p>{{ 'callConfirmed.welcome.p1' | transloco }}</p>
       <p>{{ 'callConfirmed.welcome.p2' | transloco }}</p>
-      <p>{{ 'callConfirmed.welcome.p3' | transloco }}</p>
-    </div>
-
-    <div class="!mt-8 flex items-center gap-3">
-      <img src="/alex-rusu-avatar-image.jpg" [attr.alt]="'workWithAlex.hero.avatarAlt' | transloco"
-        class="h-12 w-12 flex-none rounded-full object-cover ring-1 ring-slate-200" width="48" height="48"
-        decoding="async" />
-      <div>
-        <p class="text-sm font-semibold text-slate-950">{{ 'callConfirmed.proof.signatureName' | transloco }}</p>
-        <p class="text-xs text-slate-500">{{ 'callConfirmed.proof.signatureRole' | transloco }}</p>
+      <div class="!mt-6 flex items-center gap-3">
+        <img src="/alex-rusu-avatar-image.jpg" [attr.alt]="'workWithAlex.hero.avatarAlt' | transloco"
+          class="h-12 w-12 flex-none rounded-full object-cover ring-1 ring-slate-200" width="48" height="48"
+          decoding="async" />
+        <div>
+          <p class="text-sm font-semibold text-slate-950">Alex Rusu</p>
+          <p class="text-xs text-slate-500">{{ 'callConfirmed.welcome.signatureRole' | transloco }}</p>
+        </div>
       </div>
     </div>
+    }
   </div>
+  <div data-progress-step="video" aria-hidden="true"></div>
+</section>
 
-  <div class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/70">
-    <p class="text-sm uppercase tracking-[0.24em] text-primary">{{ 'callConfirmed.proof.videoEyebrow' | transloco }}</p>
-    <p class="mt-3 text-sm leading-7 text-slate-600">
-      {{ 'callConfirmed.proof.videoCaption' | transloco }}
+<!-- Step 2: FAQ videos -->
+<section id="faq" class="mt-20 scroll-mt-32 space-y-6" appTrackSectionView="faq">
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
+      {{ 'callConfirmed.steps.step2' | transloco }}
     </p>
-    <div class="mt-5 aspect-video overflow-hidden rounded-2xl">
-      <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/zX4mr8UGlP8?modestbranding=1&rel=0"
-        [title]="'callConfirmed.proof.videoTitle' | transloco" frameborder="0" loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
-    </div>
-  </div>
-</section>
-
-<section id="expect" class="mt-20 scroll-mt-32 space-y-8">
-  <div class="max-w-3xl">
-    <p class="text-sm uppercase tracking-[0.32em] text-primary">{{ 'callConfirmed.expect.eyebrow' | transloco }}</p>
-    <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-      {{ 'callConfirmed.expect.title' | transloco }}
-    </h2>
-  </div>
-
-  <div class="grid gap-6 lg:grid-cols-3">
-    <div class="rounded-3xl bg-white p-8 shadow-sm shadow-slate-200/80">
-      <p class="text-xs font-mono uppercase tracking-widest text-primary">01</p>
-      <h3 class="mt-3 text-xl font-semibold text-slate-950">{{ 'callConfirmed.expect.step1Title' | transloco }}</h3>
-      <p class="mt-3 text-sm leading-7 text-slate-600">{{ 'callConfirmed.expect.step1Text' | transloco }}</p>
-    </div>
-    <div class="rounded-3xl bg-white p-8 shadow-sm shadow-slate-200/80">
-      <p class="text-xs font-mono uppercase tracking-widest text-primary">02</p>
-      <h3 class="mt-3 text-xl font-semibold text-slate-950">{{ 'callConfirmed.expect.step2Title' | transloco }}</h3>
-      <p class="mt-3 text-sm leading-7 text-slate-600">{{ 'callConfirmed.expect.step2Text' | transloco }}</p>
-    </div>
-    <div class="rounded-3xl bg-slate-950/95 p-8 text-white shadow-xl shadow-slate-950/10">
-      <p class="text-xs font-mono uppercase tracking-widest text-slate-400">03</p>
-      <h3 class="mt-3 text-xl font-semibold">{{ 'callConfirmed.expect.step3Title' | transloco }}</h3>
-      <p class="mt-3 text-sm leading-7 text-slate-300">{{ 'callConfirmed.expect.step3Text' | transloco }}</p>
-    </div>
-  </div>
-</section>
-
-<section id="research" class="mt-20 scroll-mt-32 space-y-8">
-  <div class="max-w-3xl">
-    <p class="text-sm uppercase tracking-[0.32em] text-primary">{{ 'callConfirmed.research.eyebrow' | transloco }}</p>
-    <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-      {{ 'callConfirmed.research.title' | transloco }}
-    </h2>
-    <p class="mt-4 text-base leading-8 text-slate-600 sm:text-lg">
-      {{ 'callConfirmed.research.text' | transloco }}
-    </p>
-  </div>
-
-  <div class="grid gap-4 sm:grid-cols-3">
-    <a href="https://www.linkedin.com/company/rsa-soft" target="_blank" rel="noreferrer"
-      (click)="trackContact('research', 'linkedin')"
-      class="group flex items-center gap-4 rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-200/70 transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
-      <div class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/10 transition group-hover:bg-primary">
-        <img src="/linkedIn.ico" alt="" class="h-5 w-5 object-contain" width="20" height="20" decoding="async" />
-      </div>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold text-slate-900">{{ 'callConfirmed.research.linkedinTitle' | transloco }}</p>
-        <p class="mt-1 text-sm text-slate-600">{{ 'callConfirmed.research.linkedinText' | transloco }}</p>
-      </div>
-    </a>
-
-    <a href="https://listafirme.ro/rsa-soft-srl-43911790//" target="_blank" rel="noopener noreferrer"
-      class="group flex items-center gap-4 rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-200/70 transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
-      <div class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10 transition group-hover:bg-primary group-hover:text-white">
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1" />
-        </svg>
-      </div>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold text-slate-900">{{ 'callConfirmed.research.registryTitle' | transloco }}</p>
-        <p class="mt-1 text-sm text-slate-600">{{ 'callConfirmed.research.registryText' | transloco }}</p>
-      </div>
-    </a>
-
-    <a href="#certifications"
-      class="group flex items-center gap-4 rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-200/70 transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
-      <div class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10 transition group-hover:bg-primary group-hover:text-white">
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="5" />
-          <path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5" />
-        </svg>
-      </div>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold text-slate-900">{{ 'callConfirmed.research.certTitle' | transloco }}</p>
-        <p class="mt-1 text-sm text-slate-600">{{ 'callConfirmed.research.certText' | transloco }}</p>
-      </div>
-    </a>
-  </div>
-
-  <div id="certifications" class="scroll-mt-32">
-    <app-certifications />
-  </div>
-</section>
-
-<section id="faq" class="mt-20 scroll-mt-32 space-y-8">
-  <div class="max-w-3xl">
-    <p class="text-sm uppercase tracking-[0.32em] text-primary">{{ 'callConfirmed.faq.eyebrow' | transloco }}</p>
-    <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
       {{ 'callConfirmed.faq.title' | transloco }}
     </h2>
-    <p class="mt-4 text-base leading-8 text-slate-600 sm:text-lg">
-      {{ 'callConfirmed.faq.intro' | transloco }}
-    </p>
+    <p class="mt-3 text-base leading-8 text-slate-600">{{ 'callConfirmed.faq.intro' | transloco }}</p>
   </div>
 
-  <div class="grid gap-4 max-w-3xl">
-    @for (i of [1, 2, 3, 4, 5]; track i) {
-    <details class="group rounded-2xl bg-white p-6 shadow-sm shadow-slate-200/70 open:shadow-md">
+  <div class="grid max-w-4xl gap-4">
+    @for (faq of faqs; track faq.n) {
+    <details class="group rounded-2xl bg-white p-6 shadow-sm shadow-slate-200/70 open:shadow-md"
+      (toggle)="trackFaqOpen($event, faq.n)">
       <summary
         class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-slate-950">
-        {{ 'dashboard.faq.q' + i | transloco }}
+        <span class="flex items-center gap-3">
+          @if (faq.video) {
+          <svg viewBox="0 0 24 24" class="h-5 w-5 flex-none text-primary" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          }
+          {{ 'dashboard.faq.q' + faq.n | transloco }}
+        </span>
         <svg viewBox="0 0 24 24" class="h-5 w-5 flex-none text-primary transition group-open:rotate-45" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
       </summary>
-      <p class="mt-3 text-sm leading-7 text-slate-600">{{ 'dashboard.faq.a' + i | transloco }}</p>
+      <div class="mt-4">
+        @if (faq.video) {
+        <ng-container *ngTemplateOutlet="player; context: { src: faq.video, title: ('dashboard.faq.q' + faq.n | transloco), section: 'faq', label: 'q' + faq.n }" />
+        } @else {
+        <p class="text-sm leading-7 text-slate-600">{{ 'dashboard.faq.a' + faq.n | transloco }}</p>
+        }
+      </div>
     </details>
     }
   </div>
+  <div data-progress-step="faq" aria-hidden="true"></div>
 </section>
 
-<section id="proof" class="mt-20 scroll-mt-32 space-y-6">
+<!-- Step 3: results -->
+<section id="results" class="mt-20 scroll-mt-32 space-y-6" appTrackSectionView="results">
   <div class="max-w-3xl">
-    <p class="text-sm uppercase tracking-[0.32em] text-primary">{{ 'callConfirmed.proof.eyebrow' | transloco }}</p>
-    <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-      {{ 'callConfirmed.proof.title' | transloco }}
+    <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
+      {{ 'callConfirmed.steps.step3' | transloco }}
+    </p>
+    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+      {{ 'callConfirmed.results.title' | transloco }}
     </h2>
+    <p class="mt-3 text-base leading-8 text-slate-600">{{ 'callConfirmed.results.intro' | transloco }}</p>
   </div>
 
+  @if (testimonialVideo) {
+  <div class="grid gap-6 rounded-[28px] border border-slate-200 bg-white p-4 shadow-lg shadow-slate-200/70 sm:p-6 lg:grid-cols-[3fr_2fr] lg:items-center">
+    <ng-container *ngTemplateOutlet="player; context: { src: testimonialVideo, title: ('callConfirmed.results.testimonialTitle' | transloco), section: 'results', label: 'testimonial' }" />
+    <div class="space-y-2 px-2">
+      <p class="text-sm uppercase tracking-[0.24em] text-primary">{{ 'callConfirmed.results.testimonialEyebrow' | transloco }}</p>
+      <p class="text-base leading-7 text-slate-700">{{ 'callConfirmed.results.testimonialCaption' | transloco }}</p>
+    </div>
+  </div>
+  }
+
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    @for (i of [1, 2, 3, 4]; track i) {
+    @for (c of cases; track c.n) {
     <div class="flex flex-col rounded-3xl bg-white p-6 shadow-sm shadow-slate-200/70">
-      <p class="text-sm font-semibold leading-6 text-slate-950">{{ 'callConfirmed.proof.case' + i + 'Industry' | transloco
-        }}</p>
-      <p class="mt-2 text-xs leading-6 text-slate-500">{{ 'callConfirmed.proof.case' + i + 'Stack' | transloco }}</p>
-      <div class="mt-5 border-t border-slate-100 pt-4">
-        <p class="text-[11px] uppercase tracking-wide text-slate-500">{{ 'callConfirmed.proof.durationLabel' | transloco
-          }}</p>
-        <p class="mt-1 text-sm font-semibold text-slate-950">{{ 'callConfirmed.proof.case' + i + 'Duration' | transloco
-          }}</p>
+      @if (c.video) {
+      <div class="mb-5">
+        <ng-container *ngTemplateOutlet="player; context: { src: c.video, title: ('callConfirmed.results.case' + c.n + 'Industry' | transloco), section: 'results', label: 'case' + c.n }" />
+      </div>
+      }
+      <p class="text-sm font-semibold leading-6 text-slate-950">
+        {{ 'callConfirmed.results.case' + c.n + 'Industry' | transloco }}
+      </p>
+      <p class="mt-2 text-xs leading-6 text-slate-500">{{ 'callConfirmed.results.case' + c.n + 'Stack' | transloco }}</p>
+      <div class="mt-auto border-t border-slate-100 pt-4">
+        <p class="text-[11px] uppercase tracking-wide text-slate-500">
+          {{ 'callConfirmed.results.durationLabel' | transloco }}
+        </p>
+        <p class="mt-1 text-sm font-semibold text-slate-950">
+          {{ 'callConfirmed.results.case' + c.n + 'Duration' | transloco }}
+        </p>
       </div>
     </div>
     }
   </div>
-
-  <a href="https://platform.listafirme.ro/top_2024/diploma_3774693.htm" target="_blank" rel="noopener noreferrer"
-    class="inline-flex w-fit items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm shadow-slate-200/70 transition hover:border-primary/40 hover:shadow-md"
-    [attr.aria-label]="'dashboard.hero.trustBadgeAlt' | transloco">
-    <img src="https://listafirme.ro/platform-static/platform-images/top5.gif"
-      [attr.alt]="'dashboard.hero.trustBadgeAlt' | transloco" class="h-14 w-auto shrink-0" loading="lazy"
-      decoding="async" width="120" height="56" />
-    <div>
-      <p class="text-sm font-semibold text-slate-950">{{ 'dashboard.hero.trustBadgeTitle' | transloco }}</p>
-      <p class="text-xs text-slate-500">{{ 'dashboard.hero.trustBadgeSubtitle' | transloco }}</p>
-    </div>
-  </a>
+  <div data-progress-step="results" aria-hidden="true"></div>
 </section>
 
-<section class="mt-20 mb-4 scroll-mt-32">
-  <div class="rounded-[32px] bg-slate-950 px-8 py-16 text-center shadow-2xl shadow-slate-950/20 sm:px-16">
+<!-- Step 4: before you show up -->
+<section id="before-call" class="mt-20 scroll-mt-32 space-y-8" appTrackSectionView="before_call">
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
+      {{ 'callConfirmed.steps.step4' | transloco }}
+    </p>
+    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+      {{ 'callConfirmed.beforeCall.title' | transloco }}
+    </h2>
+    <p class="mt-3 text-base leading-8 text-slate-600">{{ 'callConfirmed.beforeCall.intro' | transloco }}</p>
+  </div>
+
+  <ol class="grid gap-4 sm:grid-cols-2">
+    @for (r of rules; track r) {
+    <li class="flex gap-4 rounded-3xl bg-white p-6 shadow-sm shadow-slate-200/70">
+      <span
+        class="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{{ r }}</span>
+      <div>
+        <h3 class="text-base font-semibold text-slate-950">{{ 'callConfirmed.beforeCall.rule' + r + 'Title' | transloco }}</h3>
+        <p class="mt-2 text-sm leading-7 text-slate-600">{{ 'callConfirmed.beforeCall.rule' + r + 'Text' | transloco }}</p>
+      </div>
+    </li>
+    }
+  </ol>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-3xl border border-emerald-200 bg-emerald-50/60 p-6 sm:p-8">
+      <h3 class="text-lg font-semibold text-slate-950">{{ 'callConfirmed.beforeCall.fitTitle' | transloco }}</h3>
+      <ul class="mt-4 space-y-3">
+        @for (i of fitItems; track i) {
+        <li class="flex gap-3 text-sm leading-7 text-slate-700">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 flex-none text-emerald-600" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          {{ 'callConfirmed.beforeCall.fit' + i | transloco }}
+        </li>
+        }
+      </ul>
+    </div>
+    <div class="rounded-3xl border border-rose-200 bg-rose-50/60 p-6 sm:p-8">
+      <h3 class="text-lg font-semibold text-slate-950">{{ 'callConfirmed.beforeCall.notFitTitle' | transloco }}</h3>
+      <ul class="mt-4 space-y-3">
+        @for (i of fitItems; track i) {
+        <li class="flex gap-3 text-sm leading-7 text-slate-700">
+          <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 flex-none text-rose-600" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+          {{ 'callConfirmed.beforeCall.notFit' + i | transloco }}
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="rounded-3xl bg-slate-950/95 p-6 text-white shadow-xl shadow-slate-950/10 sm:p-8">
+    <h3 class="text-lg font-semibold">{{ 'callConfirmed.beforeCall.whyTitle' | transloco }}</h3>
+    <p class="mt-3 max-w-3xl text-sm leading-7 text-slate-300">{{ 'callConfirmed.beforeCall.whyText' | transloco }}</p>
+  </div>
+  <div data-progress-step="prep" aria-hidden="true"></div>
+</section>
+
+@if (ready()) {
+<section class="mt-12 animate-pop-in" role="status">
+  <div class="flex flex-col items-center gap-4 rounded-[28px] border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-8 text-center sm:flex-row sm:text-left">
+    <span class="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+      <svg viewBox="0 0 24 24" class="h-7 w-7 animate-cta-check" fill="none" stroke="currentColor" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </span>
+    <div>
+      <p class="text-xl font-semibold text-slate-950">{{ 'callConfirmed.progress.doneTitle' | transloco }}</p>
+      <p class="mt-1 text-sm leading-6 text-slate-600">
+        {{ (inviteConfirmed() ? 'callConfirmed.progress.doneText' : 'callConfirmed.progress.doneTextNoInvite') | transloco }}
+      </p>
+    </div>
+  </div>
+</section>
+}
+
+<!-- Footer -->
+<section id="questions" class="mt-20 mb-4 scroll-mt-32" appTrackSectionView="footer">
+  <div class="rounded-[32px] bg-slate-950 px-8 py-14 text-center shadow-2xl shadow-slate-950/20 sm:px-16">
     <h2 class="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
       {{ 'callConfirmed.footer.title' | transloco }}
     </h2>
     <p class="mx-auto mt-4 max-w-xl text-base leading-8 text-slate-300">
       {{ 'callConfirmed.footer.text' | transloco }}
     </p>
-
-    <div class="mx-auto mt-10 max-w-xl rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-      <p class="text-sm font-semibold text-white">{{ 'callConfirmed.footer.rescheduleCta' | transloco }}</p>
-      <div class="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
-        <a [routerLink]="['/contact']" (click)="trackReschedule()"
-          class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition hover:bg-white hover:text-slate-950">
-          {{ 'callConfirmed.footer.rescheduleLink' | transloco }}
-        </a>
-        <a [href]="emailChannel.href" (click)="trackContact('footer', 'email')"
-          class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/40">
-          {{ emailChannel.value }}
-        </a>
-        <a [href]="whatsappChannel.href" target="_blank" rel="noreferrer" (click)="trackContact('footer', 'whatsapp')"
-          class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/40">
-          {{ whatsappChannel.value }}
-        </a>
-      </div>
-    </div>
+    <a [href]="linkedinUrl" target="_blank" rel="noreferrer" (click)="trackLinkedin()"
+      class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition hover:bg-white hover:text-slate-950">
+      {{ 'callConfirmed.footer.linkedinCta' | transloco }}
+    </a>
+    <p class="mt-6 text-sm text-slate-400">
+      {{ 'callConfirmed.footer.rescheduleText' | transloco }}
+      <a [routerLink]="['/contact']" (click)="trackReschedule()"
+        class="font-semibold text-white underline underline-offset-4 hover:text-primary">{{
+        'callConfirmed.footer.rescheduleLink' | transloco }}</a>
+    </p>
   </div>
 </section>

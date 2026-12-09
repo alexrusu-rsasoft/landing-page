@@ -66,11 +66,13 @@ export type AnalyticsSection =
   | 'apply_banner'
   | 'error'
   | 'apply_form'
-  // Contact, calendar and call-confirmed pages
+  // Contact, calendar and call-confirmed pages (featured_video and faq are shared with the pages above)
   | 'urgent'
   | 'booking'
   | 'channels'
-  | 'research'
+  | 'results'
+  | 'before_call'
+  | 'progress' // sticky step tracker on /call-confirmed
   | 'footer';
 
 /** What was clicked: the `<cta>` in `<page>_<section>_<cta>_click`. */
@@ -87,6 +89,10 @@ export type AnalyticsCta =
   | 'apply'
   | 'share'
   | 'reschedule'
+  | 'question' // an FAQ entry opened
+  | 'invite_found' // "I found the invite" on /call-confirmed
+  | 'mail_tab' // Gmail / Outlook switch in the inbox helper
+  | 'step' // a checkpoint in the progress tracker
   | 'next' // carousel arrows
   | 'prev'
   | ContactChannel;
@@ -216,6 +222,25 @@ export class AnalyticsService {
     // The empty document is same-origin, so it's readable; Google Calendar's isn't (null).
     if (iframe.contentDocument?.URL === 'about:blank') return;
     this.send('booking', 'load', {});
+  }
+
+  /**
+   * A visitor clicked into an embedded YouTube video (most likely to play it):
+   * `call_confirmed_featured_video_play`, `call_confirmed_faq_play`,
+   * `call_confirmed_results_play`. `label` says which video (`welcome`, `q3`, `case2`).
+   * Detected from the window losing focus to the iframe, so it fires once per video per page view.
+   */
+  trackVideoPlay(section: AnalyticsSection, label: string): void {
+    this.send(section, 'play', { event_label: label });
+  }
+
+  /**
+   * The visitor scrolled through every checkpoint of /call-confirmed and got the
+   * confetti: `call_confirmed_progress_complete`. `invite_found` says whether they
+   * also ticked "I found the invite".
+   */
+  trackProgressComplete(inviteFound: boolean): void {
+    this.send('progress', 'complete', { invite_found: String(inviteFound) });
   }
 
   /** Fires when a visitor's email for the Quick Staffing Protocol PDF went out to the leads form: `landing_lead_magnet_submit`. */

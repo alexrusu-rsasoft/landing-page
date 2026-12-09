@@ -587,48 +587,76 @@
   "callConfirmed": {
     "hero": {
       "eyebrow": "Apel confirmat",
-      "title": "Ești programat. Hai să facem ca acest apel să conteze.",
-      "subtitle": "Înainte să vorbim, dă-ți cinci minute aici. Ne scutește pe amândoi de timp în apel și te ajută să decizi, cu informații reale, dacă merită să mergem mai departe.",
-      "checklistTitle": "Două lucruri rapide",
-      "check1": "Adaugă apelul în calendar — invitația e deja în inbox (verifică și spam dacă nu o vezi).",
-      "check2": "Notează-ți exact ce vrei să acoperi: rol, tehnologii, termen. Cu cât ești mai specific, cu atât apelul e mai scurt.",
-      "check3": "Ceva lipsește de pe pagina asta? Adu-l în apel — prefer să răspund direct decât să ghicești."
+      "title": "Te-ai programat. Iată cum facem ca apelul să conteze.",
+      "subtitle": "Uită-te la videoclipul scurt de mai jos, apoi la răspunsurile la întrebările pe care le are aproape oricine. Durează câteva minute și înseamnă că vorbim în apel despre echipa ta, nu despre lucrurile de bază."
+    },
+    "inbox": {
+      "title": "Invitația în calendar e deja pe drum",
+      "text": "Nu o vezi? Uneori ajunge în spam. Uite unde să cauți.",
+      "tabsLabel": "Aplicația de e-mail",
+      "notHere": "Nu e în inbox?",
+      "inviteSubject": "Invitație: Apel cu Alex Rusu",
+      "foundCta": "Am găsit-o ✓",
+      "foundDone": "Perfect, ești pe listă.",
+      "gmail": {
+        "name": "Gmail",
+        "inbox": "Mesaje primite",
+        "starred": "Cu stea",
+        "sent": "Trimise",
+        "spam": "Spam",
+        "notSpam": "Nu este spam",
+        "tip": "În Gmail, deschide Spam din meniul din stânga (dacă nu-l vezi, e la „Mai multe”), deschide invitația și apasă „Nu este spam”, ca să-ți ajungă și reminderul."
+      },
+      "outlook": {
+        "name": "Outlook",
+        "inbox": "Inbox",
+        "sent": "Elemente trimise",
+        "junk": "E-mail nedorit",
+        "notSpam": "Nu este nedorit",
+        "tip": "În Outlook, deschide folderul „E-mail nedorit”, selectează invitația și apasă „Nu este nedorit”, ca să-ți ajungă și reminderul."
+      }
+    },
+    "progress": {
+      "label": "Progresul tău pe pagină",
+      "booked": "Apel programat",
+      "invite": "Invitație",
+      "video": "Video",
+      "faq": "Întrebări",
+      "results": "Rezultate",
+      "prep": "Pregătire",
+      "ready": "Gata",
+      "count": "{{done}} din {{total}}",
+      "doneTitle": "Ești pregătit pentru apel.",
+      "doneText": "Știi la ce să te aștepți și invitația e în calendar. Ne auzim curând.",
+      "doneTextNoInvite": "Știi la ce să te aștepți. Mai verifică doar că invitația e în calendar și ne auzim curând."
+    },
+    "steps": {
+      "step1": "Pasul 1",
+      "step2": "Pasul 2",
+      "step3": "Pasul 3",
+      "step4": "Pasul 4"
     },
     "welcome": {
-      "eyebrow": "De la Alex, înainte să vorbim",
-      "p1": "Mulțumesc că ai făcut programarea. Știu că probabil încă analizezi dacă merită, așa că pagina asta e aici să te ajute să afli înainte de apel, nu în timpul lui.",
-      "p2": "Rolul meu în apel nu e să-ți vând ceva. E să înțeleg exact de ce ai nevoie și să-ți spun direct dacă RSA SOFT se potrivește sau nu.",
-      "p3": "Mai jos găsești cum decurge apelul, întrebările pe care le pun de obicei oamenii înainte să programeze și dovezile din spatele a ceea ce facem. Dacă lipsește ceva, întreabă direct în apel."
-    },
-    "expect": {
-      "eyebrow": "În apel",
-      "title": "Ce se întâmplă concret în cele 30 de minute",
-      "step1Title": "Situația ta",
-      "step1Text": "La ce lucrezi, ce gol vrei să acoperi și ce te împiedică să-l acoperi intern.",
-      "step2Title": "Potrivire, în ambele sensuri",
-      "step2Text": "Îți spun sincer dacă se potrivește cu ce facem. Dacă nu, spun asta direct, în loc să prelungesc apelul degeaba.",
-      "step3Title": "Un pas următor clar",
-      "step3Text": "Dacă se potrivește: cum arată un apel de scoping și când vezi primele profiluri. Dacă nu: fără presiune de follow-up."
-    },
-    "research": {
-      "eyebrow": "Verifică singur",
-      "title": "Nu te baza doar pe cuvântul meu",
-      "text": "Iată unde poți verifica cu cine vorbești înainte de apel.",
-      "linkedinTitle": "LinkedIn",
-      "linkedinText": "Pagina companiei și istoricul profesional.",
-      "registryTitle": "Registrul comerțului",
-      "registryText": "Clasament verificat, bazat pe performanța financiară.",
-      "certTitle": "Certificări verificate",
-      "certText": "Certificări, verificabile direct la emitent."
+      "title": "Uită-te mai întâi la asta, cu sonor.",
+      "text": "Apoi continuă să derulezi pentru pașii următori.",
+      "titleNoVideo": "Câteva cuvinte de la mine înainte de apel",
+      "textNoVideo": "Citește asta mai întâi, apoi continuă să derulezi pentru pașii următori.",
+      "videoTitle": "Bun venit de la Alex Rusu",
+      "p1": "Mulțumesc pentru programare. Probabil încă te gândești dacă merită timpul tău, așa că pagina asta te ajută să afli înainte de apel, nu în timpul lui.",
+      "p2": "Rolul meu în apel nu e să-ți vând ceva. E să înțeleg de ce are nevoie echipa ta și să-ți spun clar dacă RSA SOFT se potrivește sau nu.",
+      "signatureRole": "Fondator, RSA SOFT"
     },
     "faq": {
-      "eyebrow": "Înainte să întrebi în apel",
-      "title": "Întrebări frecvente înainte să vorbim",
-      "intro": "Le răspund aici, ca să nu ne consumăm apelul cu ele."
+      "title": "Întrebările pe care le are aproape oricine",
+      "intro": "Deschide-le pe cele care contează pentru tine, ca să sărim peste lucrurile de bază în apel."
     },
-    "proof": {
-      "eyebrow": "Plasări recente",
-      "title": "Așa a arătat în practică",
+    "results": {
+      "title": "Câteva rezultate ale unor echipe în situația ta",
+      "intro": "Colaborări reale, descrise doar după industrie: clienții noștri rămân confidențiali.",
+      "testimonialEyebrow": "Testimonial client",
+      "testimonialCaption": "Managerul proiectului din automotive, despre colaborarea cu Alex.",
+      "testimonialTitle": "Testimonial client RSA SOFT",
+      "durationLabel": "Durată colaborare",
       "case1Industry": "Banking — Testare plăți enterprise",
       "case1Stack": "Angular 18 · Spring Boot · Docker",
       "case1Duration": "4 luni",
@@ -640,19 +668,38 @@
       "case3Duration": "9 luni",
       "case4Industry": "Automotive — Flux vânzări & dealeri",
       "case4Stack": "Angular · .NET Core · SQL Server",
-      "case4Duration": "7 luni",
-      "durationLabel": "Durată colaborare",
-      "signatureName": "RSA SOFT",
-      "signatureRole": "Partener de Staffing Software",
-      "videoEyebrow": "Testimonial client",
-      "videoCaption": "Managerul proiectului din automotive, despre colaborarea cu Alex.",
-      "videoTitle": "Testimonial client RSA SOFT"
+      "case4Duration": "7 luni"
+    },
+    "beforeCall": {
+      "title": "Înainte să vii la apel",
+      "intro": "Citește asta cu atenție. Face diferența între un apel util și unul pierdut.",
+      "rule1Title": "Vino cu rolul, nu doar cu numărul de oameni",
+      "rule1Text": "Stack, senioritate, limba echipei și de când ar trebui să înceapă persoana. Cu cât ești mai concret, cu atât vezi mai repede profile potrivite.",
+      "rule2Title": "Adu persoana care decide",
+      "rule2Text": "Dacă altcineva aprobă colaborarea cu dezvoltatori externi, invit-o. Altfel ajungem să avem același apel de două ori.",
+      "rule3Title": "Intră la timp, cu camera pornită",
+      "rule3Text": "Sunt 30 de minute între doi oameni care decid dacă lucrează împreună. Merge cel mai bine față în față, dintr-un loc liniștit.",
+      "rule4Title": "Nu mai poți? Mută programarea",
+      "rule4Text": "Intervalul e rezervat pentru tine. Dacă intervine ceva, reprogramează din linkul din invitație, în loc să nu apari.",
+      "fitTitle": "Vino dacă",
+      "fit1": "Ai nevoie de unul sau mai mulți dezvoltatori seniori pentru o echipă existentă.",
+      "fit2": "Echipa ta lucrează în engleză sau germană.",
+      "fit3": "Vrei o listă scurtă de profile verificate în cel mult o săptămână de la apel, nu un teanc de CV-uri.",
+      "fit4": "Îți place un model transparent: tariful dezvoltatorului plus o marjă fixă pe oră, afișată separat pe factură.",
+      "notFitTitle": "Nu veni dacă",
+      "notFit1": "Doar strângi oferte ca să găsești cel mai mic tarif pe oră.",
+      "notFit2": "Vrei ca cineva să înceapă mâine fără să-l intervievezi înainte.",
+      "notFit3": "Nimeni din partea ta nu are timp de interviuri în săptămânile următoare.",
+      "notFit4": "Ești doar curios și nu ai încă un rol de ocupat.",
+      "whyTitle": "De ce sunt selectiv",
+      "whyText": "Propun doar dezvoltatori pe care i-am verificat eu: interviu de cunoaștere, test de limbă în engleză și germană și verificarea referințelor. Asta ia timp, așa că lucrez doar cu echipe unde chiar poate funcționa. Dacă nu ne potrivim, prefer să afli de pe pagina asta decât după 30 de minute de apel."
     },
     "footer": {
-      "title": "Mai ai o întrebare?",
-      "text": "Adu-o în apel — sau scrie-mi direct înainte de asta.",
-      "rescheduleCta": "Trebuie să reprogramezi sau vrei să mă contactezi direct?",
-      "rescheduleLink": "Vezi opțiunile de contact"
+      "title": "Mai ai întrebări?",
+      "text": "Scrie-mi pe LinkedIn înainte de apel și îți răspund.",
+      "linkedinCta": "Scrie-mi pe LinkedIn",
+      "rescheduleText": "Ai nevoie de altă oră?",
+      "rescheduleLink": "Alege un alt interval"
     }
   },
   "careers": {

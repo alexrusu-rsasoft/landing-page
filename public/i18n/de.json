@@ -587,48 +587,76 @@
   "callConfirmed": {
     "hero": {
       "eyebrow": "Termin bestätigt",
-      "title": "Ihr Gespräch ist gebucht. Machen wir es zählen.",
-      "subtitle": "Nehmen Sie sich vor unserem Gespräch fünf Minuten Zeit. Das spart uns beiden Zeit im Call und hilft Ihnen, mit echten Informationen zu entscheiden, ob sich das lohnt.",
-      "checklistTitle": "Zwei kurze Dinge",
-      "check1": "Tragen Sie den Termin in Ihren Kalender ein — die Einladung ist bereits in Ihrem Postfach (prüfen Sie ggf. den Spam-Ordner).",
-      "check2": "Notieren Sie sich die konkrete Lücke, die Sie füllen möchten: Rolle, Stack, Zeitrahmen. Je konkreter, desto kürzer der Call.",
-      "check3": "Etwas fehlt auf dieser Seite? Bringen Sie es zum Gespräch mit — ich beantworte es lieber live, als dass Sie raten müssen."
+      "title": "Ihr Termin steht. So holen wir das Meiste aus unserem Gespräch.",
+      "subtitle": "Schauen Sie sich zuerst das kurze Video unten an, danach die Antworten auf die Fragen, die fast alle haben. Das dauert ein paar Minuten und sorgt dafür, dass wir im Gespräch über Ihr Team sprechen, nicht über die Grundlagen."
+    },
+    "inbox": {
+      "title": "Ihre Kalendereinladung ist schon unterwegs",
+      "text": "Nicht zu sehen? Manchmal landet sie im Spam. So finden Sie sie.",
+      "tabsLabel": "E-Mail-Programm",
+      "notHere": "Nicht im Posteingang?",
+      "inviteSubject": "Einladung: Gespräch mit Alex Rusu",
+      "foundCta": "Gefunden ✓",
+      "foundDone": "Super, Sie sind eingetragen.",
+      "gmail": {
+        "name": "Gmail",
+        "inbox": "Posteingang",
+        "starred": "Markiert",
+        "sent": "Gesendet",
+        "spam": "Spam",
+        "notSpam": "Kein Spam",
+        "tip": "In Gmail öffnen Sie links „Spam“ (falls nicht sichtbar, unter „Mehr“), öffnen die Einladung und klicken auf „Kein Spam“. So erreicht Sie auch die Erinnerung."
+      },
+      "outlook": {
+        "name": "Outlook",
+        "inbox": "Posteingang",
+        "sent": "Gesendete Elemente",
+        "junk": "Junk-E-Mail",
+        "notSpam": "Keine Junk-E-Mail",
+        "tip": "In Outlook öffnen Sie den Ordner „Junk-E-Mail“, wählen die Einladung aus und klicken auf „Keine Junk-E-Mail“. So erreicht Sie auch die Erinnerung."
+      }
+    },
+    "progress": {
+      "label": "Ihr Fortschritt auf dieser Seite",
+      "booked": "Gebucht",
+      "invite": "Einladung",
+      "video": "Video",
+      "faq": "Fragen",
+      "results": "Ergebnisse",
+      "prep": "Vorbereitung",
+      "ready": "Bereit",
+      "count": "{{done}} von {{total}}",
+      "doneTitle": "Sie sind bereit für unser Gespräch.",
+      "doneText": "Sie wissen, was Sie erwartet, und die Einladung steht in Ihrem Kalender. Bis bald.",
+      "doneTextNoInvite": "Sie wissen, was Sie erwartet. Prüfen Sie nur noch, ob die Einladung in Ihrem Kalender steht. Bis bald."
+    },
+    "steps": {
+      "step1": "Schritt 1",
+      "step2": "Schritt 2",
+      "step3": "Schritt 3",
+      "step4": "Schritt 4"
     },
     "welcome": {
-      "eyebrow": "Von Alex, vor unserem Gespräch",
-      "p1": "Danke für Ihre Buchung. Ich weiß, dass Sie wahrscheinlich noch abwägen, ob sich das lohnt — deshalb soll diese Seite Ihnen helfen, das vor dem Gespräch herauszufinden, nicht erst währenddessen.",
-      "p2": "Meine Aufgabe in diesem Gespräch ist nicht, Ihnen etwas zu verkaufen. Sie ist, zu verstehen, was Sie tatsächlich brauchen, und Ihnen ehrlich zu sagen, ob RSA SOFT dazu passt oder nicht.",
-      "p3": "Unten finden Sie, wie das Gespräch abläuft, die Fragen, die vor der Buchung meist gestellt werden, und die Nachweise hinter dem, was wir tun. Fehlt etwas, sprechen Sie es direkt im Gespräch an."
-    },
-    "expect": {
-      "eyebrow": "Im Gespräch",
-      "title": "Was in diesen 30 Minuten tatsächlich passiert",
-      "step1Title": "Ihre Situation",
-      "step1Text": "Woran Sie arbeiten, welche Lücke Sie füllen möchten und was Sie daran hindert, sie intern zu schließen.",
-      "step2Title": "Passung, in beide Richtungen",
-      "step2Text": "Ich sage Ihnen ehrlich, ob das zu dem passt, was wir tun. Falls nicht, sage ich das, statt den Call unnötig in die Länge zu ziehen.",
-      "step3Title": "Ein klarer nächster Schritt",
-      "step3Text": "Passt es: wie ein Scope-Gespräch abläuft und wann Sie die ersten Profile sehen. Passt es nicht: kein Nachfass-Druck."
-    },
-    "research": {
-      "eyebrow": "Prüfen Sie selbst",
-      "title": "Verlassen Sie sich nicht nur auf mein Wort",
-      "text": "Hier können Sie vor dem Gespräch überprüfen, mit wem Sie sprechen.",
-      "linkedinTitle": "LinkedIn",
-      "linkedinText": "Unternehmensseite und Werdegang.",
-      "registryTitle": "Handelsregister",
-      "registryText": "Geprüftes Ranking basierend auf der Finanzperformance.",
-      "certTitle": "Geprüfte Zertifikate",
-      "certText": "Zertifizierungen, direkt beim Aussteller nachprüfbar."
+      "title": "Schauen Sie sich das zuerst an, mit Ton.",
+      "text": "Scrollen Sie danach weiter zu den nächsten Schritten.",
+      "titleNoVideo": "Ein paar Worte von mir vor dem Gespräch",
+      "textNoVideo": "Lesen Sie das zuerst und scrollen Sie dann weiter zu den nächsten Schritten.",
+      "videoTitle": "Begrüßung von Alex Rusu",
+      "p1": "Danke für Ihre Buchung. Wahrscheinlich wägen Sie noch ab, ob sich das für Sie lohnt. Diese Seite soll Ihnen helfen, das vor dem Gespräch herauszufinden, nicht erst währenddessen.",
+      "p2": "Meine Aufgabe im Gespräch ist nicht, Ihnen etwas zu verkaufen. Ich will verstehen, was Ihr Team wirklich braucht, und Ihnen klar sagen, ob RSA SOFT dazu passt oder nicht.",
+      "signatureRole": "Gründer, RSA SOFT"
     },
     "faq": {
-      "eyebrow": "Bevor Sie im Gespräch fragen",
-      "title": "Häufige Fragen vor dem Gespräch",
-      "intro": "Hier beantwortet, damit wir das Gespräch nicht dafür brauchen."
+      "title": "Die Fragen, die fast alle haben",
+      "intro": "Öffnen Sie die, die für Sie wichtig sind. Dann können wir die Grundlagen im Gespräch überspringen."
     },
-    "proof": {
-      "eyebrow": "Aktuelle Platzierungen",
-      "title": "So sah das in der Praxis aus",
+    "results": {
+      "title": "Ergebnisse von Teams in Ihrer Lage",
+      "intro": "Echte Einsätze, nur nach Branche beschrieben: Unsere Kunden bleiben vertraulich.",
+      "testimonialEyebrow": "Kundenstimme",
+      "testimonialCaption": "Der Manager des Automotive-Projekts über die Zusammenarbeit mit Alex.",
+      "testimonialTitle": "RSA SOFT Kundenstimme",
+      "durationLabel": "Einsatzdauer",
       "case1Industry": "Banking — Testing von Enterprise-Zahlungssystemen",
       "case1Stack": "Angular 18 · Spring Boot · Docker",
       "case1Duration": "4 Monate",
@@ -640,19 +668,38 @@
       "case3Duration": "9 Monate",
       "case4Industry": "Automotive — Sales-Flow & Händlernetz",
       "case4Stack": "Angular · .NET Core · SQL Server",
-      "case4Duration": "7 Monate",
-      "durationLabel": "Einsatzdauer",
-      "signatureName": "RSA SOFT",
-      "signatureRole": "Software-Staffing-Partner",
-      "videoEyebrow": "Kundenstimme",
-      "videoCaption": "Der Manager des Automotive-Projekts über die Zusammenarbeit mit Alex.",
-      "videoTitle": "RSA SOFT Kundenstimme"
+      "case4Duration": "7 Monate"
+    },
+    "beforeCall": {
+      "title": "Bevor Sie zum Gespräch kommen",
+      "intro": "Bitte lesen Sie das in Ruhe. Es macht den Unterschied zwischen einem nützlichen und einem verschwendeten Gespräch.",
+      "rule1Title": "Bringen Sie die Rolle mit, nicht nur die Anzahl",
+      "rule1Text": "Stack, Seniorität, Teamsprache und ab wann die Person starten soll. Je konkreter, desto schneller sehen Sie passende Profile.",
+      "rule2Title": "Bringen Sie die Person mit, die entscheidet",
+      "rule2Text": "Wenn jemand anderes über externe Entwickler entscheidet, laden Sie ihn oder sie ein. Sonst führen wir dasselbe Gespräch zweimal.",
+      "rule3Title": "Pünktlich und mit Kamera",
+      "rule3Text": "Es sind 30 Minuten zwischen zwei Menschen, die entscheiden, ob sie zusammenarbeiten. Das klappt am besten von Angesicht zu Angesicht, an einem ruhigen Ort.",
+      "rule4Title": "Es passt doch nicht? Verschieben Sie den Termin",
+      "rule4Text": "Der Termin ist für Sie reserviert. Wenn etwas dazwischenkommt, verschieben Sie ihn über den Link in der Einladung, statt einfach nicht zu erscheinen.",
+      "fitTitle": "Kommen Sie, wenn",
+      "fit1": "Sie einen oder mehrere Senior-Entwickler für ein bestehendes Team brauchen.",
+      "fit2": "Ihr Team auf Englisch oder Deutsch arbeitet.",
+      "fit3": "Sie innerhalb einer Woche nach dem Gespräch eine kurze Liste geprüfter Profile wollen, keinen Stapel Lebensläufe.",
+      "fit4": "Sie ein transparentes Modell schätzen: den Satz des Entwicklers plus eine feste Marge pro Stunde, getrennt auf der Rechnung ausgewiesen.",
+      "notFitTitle": "Kommen Sie nicht, wenn",
+      "notFit1": "Sie nur Angebote sammeln, um den niedrigsten Stundensatz zu finden.",
+      "notFit2": "jemand morgen anfangen soll, ohne dass Sie ihn vorher kennenlernen.",
+      "notFit3": "auf Ihrer Seite in den nächsten Wochen niemand Zeit für Interviews hat.",
+      "notFit4": "Sie nur neugierig sind und noch keine Rolle zu besetzen haben.",
+      "whyTitle": "Warum ich wählerisch bin",
+      "whyText": "Ich schlage nur Entwickler vor, die ich selbst geprüft habe: Kennenlerngespräch, Sprachtest in Englisch und Deutsch und Referenzprüfung. Das kostet Zeit, deshalb arbeite ich nur mit Teams, bei denen es wirklich passen kann. Wenn wir nicht zusammenpassen, sollen Sie das lieber auf dieser Seite erfahren als nach 30 Minuten Gespräch."
     },
     "footer": {
-      "title": "Noch eine offene Frage?",
-      "text": "Bringen Sie sie zum Gespräch mit — oder erreichen Sie mich vorher direkt.",
-      "rescheduleCta": "Termin verschieben oder mich direkt erreichen?",
-      "rescheduleLink": "Zu den Kontaktmöglichkeiten"
+      "title": "Noch Fragen?",
+      "text": "Schreiben Sie mir vor dem Gespräch auf LinkedIn, ich melde mich bei Ihnen.",
+      "linkedinCta": "Auf LinkedIn schreiben",
+      "rescheduleText": "Sie brauchen einen anderen Termin?",
+      "rescheduleLink": "Neuen Termin wählen"
     }
   },
   "careers": {

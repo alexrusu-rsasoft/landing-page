@@ -122,12 +122,31 @@ free-call button.
 
 ## Call confirmed (`call_confirmed`)
 
+The page after booking a call, in four steps. Video IDs are in
+`src/app/features/call-confirmed/call-confirmed-videos.ts`.
+
 | Event | When |
 | --- | --- |
-| `call_confirmed_research_linkedin_click` | "Research us" section: LinkedIn card |
-| `call_confirmed_footer_reschedule_click` | Closing block: "pick another time" (goes to `/contact`) |
-| `call_confirmed_footer_email_click` | Closing block: email |
-| `call_confirmed_footer_whatsapp_click` | Closing block: WhatsApp |
+| `call_confirmed_<section>_view` | A step scrolled into view: `hero`, `progress` (the sticky step tracker), `featured_video` (step 1, welcome video), `faq` (step 2), `results` (step 3), `before_call` (step 4), `footer` |
+| `call_confirmed_hero_mail_tab_click` | Inbox helper: switched between the Gmail and Outlook mockups. `event_label`: `gmail` / `outlook` |
+| `call_confirmed_hero_invite_found_click` | Inbox helper: "found it" (ticks the Invite checkpoint) |
+| `call_confirmed_progress_step_click` | A checkpoint in the sticky tracker (jumps to that step). `event_label`: `booked` (always ticked), `invite`, `video`, `faq`, `results`, `prep` |
+| `call_confirmed_progress_complete` | The visitor scrolled through the whole page (every checkpoint): the confetti moment. `invite_found`: `true` if they also clicked "found it" |
+| `call_confirmed_featured_video_play` | The visitor clicked into the welcome video. `event_label`: `welcome` |
+| `call_confirmed_faq_question_click` | An FAQ entry was opened. `event_label`: `q1` … `q6` |
+| `call_confirmed_faq_play` | The visitor clicked into an FAQ video. `event_label`: `q1` … `q6` |
+| `call_confirmed_results_play` | The visitor clicked into a results video. `event_label`: `testimonial`, `case1` … `case4` |
+| `call_confirmed_footer_linkedin_click` | Footer: "message me on LinkedIn" |
+| `call_confirmed_footer_reschedule_click` | Footer: "pick a new slot" (goes to `/contact`) |
+
+`invite_found` on `call_confirmed_progress_complete` is a new parameter: register it
+as a custom dimension to see it in reports.
+
+`…_play` fires once per video per page view, when the window loses focus to that
+video's player: a click into a cross-origin YouTube iframe is all the page can see.
+
+Removed on 2026-12-09 with the old sections: `call_confirmed_research_linkedin_click`,
+`call_confirmed_footer_email_click`, `call_confirmed_footer_whatsapp_click`.
 
 ## Parameters on every event
 
