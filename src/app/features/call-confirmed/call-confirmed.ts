@@ -115,8 +115,13 @@ export class CallConfirmed {
     this.#analytics.trackClick('hero', 'mail_tab', provider);
   }
 
-  protected trackProgressClick(step: ProgressStep): void {
+  /**
+   * Scrolls to a step. Not an `href="#…"` link: with `<base href="/">` that resolves
+   * to `/#…` and leaves for the landing page.
+   */
+  protected goToStep(step: ProgressStep, anchor: string): void {
     this.#analytics.trackClick('progress', 'step', step);
+    this.#document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   protected trackFaqOpen(event: Event, n: number): void {
