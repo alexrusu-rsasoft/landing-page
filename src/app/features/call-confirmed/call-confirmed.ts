@@ -38,7 +38,6 @@ const PROGRESS_STEPS: { id: ProgressStep; anchor: string }[] = [
   { id: 'results', anchor: 'results' },
   { id: 'prep', anchor: 'before-call' },
 ];
-const CONFETTI_COLORS = ['#2b5494', '#10b981', '#f59e0b', '#f43f5e', '#6366f1', '#0ea5e9'];
 
 /**
  * The page people land on after booking a call. Four steps, top to bottom:
@@ -159,29 +158,7 @@ export class CallConfirmed {
     if (this.ready() && !this.#celebrated) {
       this.#celebrated = true;
       this.#analytics.trackProgressComplete(this.inviteConfirmed());
-      this.#confetti();
     }
-  }
-
-  /** A short burst from the top of the screen; skipped for reduced motion. */
-  #confetti(): void {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const layer = this.#document.createElement('div');
-    layer.className = 'confetti-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 90; i++) {
-      const piece = this.#document.createElement('span');
-      piece.className = 'confetti-piece';
-      piece.style.left = `${Math.random() * 100}%`;
-      piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
-      piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 240}px`);
-      piece.style.setProperty('--spin', `${(Math.random() - 0.5) * 1440}deg`);
-      piece.style.animationDelay = `${Math.random() * 400}ms`;
-      piece.style.animationDuration = `${1800 + Math.random() * 1400}ms`;
-      layer.appendChild(piece);
-    }
-    this.#document.body.appendChild(layer);
-    setTimeout(() => layer.remove(), 3800);
   }
 
   #embed(id: string): SafeResourceUrl | null {

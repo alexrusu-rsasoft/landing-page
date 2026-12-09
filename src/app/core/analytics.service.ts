@@ -235,8 +235,8 @@ export class AnalyticsService {
   }
 
   /**
-   * The visitor scrolled through every checkpoint of /call-confirmed and got the
-   * confetti: `call_confirmed_progress_complete`. `invite_found` says whether they
+   * The visitor scrolled through every checkpoint of /call-confirmed and saw the
+   * "you're ready" card: `call_confirmed_progress_complete`. `invite_found` says whether they
    * also ticked "I found the invite".
    */
   trackProgressComplete(inviteFound: boolean): void {

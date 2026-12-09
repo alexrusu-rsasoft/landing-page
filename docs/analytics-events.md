@@ -131,7 +131,7 @@ The page after booking a call, in four steps. Video IDs are in
 | `call_confirmed_hero_mail_tab_click` | Inbox helper: switched between the Gmail and Outlook mockups. `event_label`: `gmail` / `outlook` |
 | `call_confirmed_hero_invite_found_click` | Inbox helper: "found it" (ticks the Invite checkpoint) |
 | `call_confirmed_progress_step_click` | A checkpoint in the sticky tracker (jumps to that step). `event_label`: `booked` (always ticked), `invite`, `video`, `faq`, `results`, `prep` |
-| `call_confirmed_progress_complete` | The visitor scrolled through the whole page (every checkpoint): the confetti moment. `invite_found`: `true` if they also clicked "found it" |
+| `call_confirmed_progress_complete` | The visitor scrolled through the whole page (every checkpoint) and saw the "you're ready" card. `invite_found`: `true` if they also clicked "found it" |
 | `call_confirmed_featured_video_play` | The visitor clicked into the welcome video. `event_label`: `welcome` |
 | `call_confirmed_faq_question_click` | An FAQ entry was opened. `event_label`: `q1` … `q6` |
 | `call_confirmed_faq_play` | The visitor clicked into an FAQ video. `event_label`: `q1` … `q6` |
