@@ -49,6 +49,14 @@ export class Layout {
     matrixParams: 'ignored',
   });
 
+  /** Exact match: only the public landing, not its sub-pages. */
+  protected readonly isPitchPassPage = isActive('/pitch-pass', this.#router, {
+    paths: 'exact',
+    queryParams: 'ignored',
+    fragment: 'ignored',
+    matrixParams: 'ignored',
+  });
+
   readonly currentYear = new Date().getFullYear();
   protected readonly mobileMenuOpen = signal(false);
   protected readonly activeSection = signal<string | null>(null);
@@ -75,6 +83,14 @@ export class Layout {
   /** Navbar clicks report as `<page>_navbar_<cta>_click`, labelled with which menu was used. */
   protected trackNavClick(cta: AnalyticsCta, menu: 'desktop' | 'mobile'): void {
     this.#analytics.trackClick('navbar', cta, menu);
+  }
+
+  /** On /pitch-pass the navbar CTA books a Pitch Pass: scrolls to the calendar section. */
+  protected goToPitchPassBooking(menu: 'desktop' | 'mobile'): void {
+    this.trackNavClick('book', menu);
+    this.#hostElement.nativeElement.ownerDocument
+      .getElementById('book')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   protected openCareersApply(menu: 'desktop' | 'mobile'): void {

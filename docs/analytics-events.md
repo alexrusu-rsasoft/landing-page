@@ -155,6 +155,7 @@ Removed on 2026-12-09 with the old sections: `call_confirmed_research_linkedin_c
 | --- | --- |
 | `pitch_pass_<section>_view` | A section scrolled into view: `hero`, `problem`, `how_it_works`, `benefits`, `featured_video` (only when an example video is set), `cost`, `consent`, `faq`, `booking` |
 | `pitch_pass_hero_book_click`, `pitch_pass_how_it_works_book_click` | "Book your Pitch Pass" (scrolls to the calendar) |
+| `pitch_pass_navbar_book_click` | Navbar "Book your Pitch Pass" (scrolls to the calendar). `event_label`: `desktop` / `mobile` |
 | `pitch_pass_booking_show_times_click` | "Show available times" (loads the Google calendar) |
 | `pitch_pass_booking_booking_link_click` | Fallback link to the Google booking page |
 | `pitch_pass_booking_email_click` | "Questions first?" email link |

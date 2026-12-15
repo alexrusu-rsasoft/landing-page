@@ -31,6 +31,10 @@
           (click)="openCareersApply('desktop')">
           {{ 'careers.finalCta.cta' | transloco }}
         </button>
+        } @else if (isPitchPassPage()) {
+        <button type="button" class="hidden rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:inline-flex" (click)="goToPitchPassBooking('desktop')">
+          {{ 'pitchPassLanding.bookCta' | transloco }}
+        </button>
         } @else if (!isContactPage()) {
         <a [routerLink]="['/contact']"
           class="hidden rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:inline-flex"
@@ -69,6 +73,11 @@
           class="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950"
           (click)="closeMobileMenu(); openCareersApply('mobile')">
           {{ 'careers.finalCta.cta' | transloco }}
+        </button>
+        } @else if (isPitchPassPage()) {
+        <button type="button" class="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950"
+          (click)="closeMobileMenu(); goToPitchPassBooking('mobile')">
+          {{ 'pitchPassLanding.bookCta' | transloco }}
         </button>
         } @else if (!isContactPage()) {
         <a [routerLink]="['/contact']"
