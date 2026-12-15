@@ -111,7 +111,8 @@ export class PitchPassLanding {
   protected readonly benefits = [1, 2, 3, 4, 5];
   protected readonly costs = [1, 2];
   protected readonly dataItems = [1, 2, 3];
-  protected readonly faqs = [1, 2, 3, 4, 5, 6];
+  /** Display order; the numbers are the copy keys (faq.q7 …) and the analytics labels. */
+  protected readonly faqs = [1, 7, 2, 3, 8, 4, 9, 11, 5, 10, 6];
 
   constructor() {
     this.#applyMeta();
@@ -144,16 +145,21 @@ export class PitchPassLanding {
     this.stickyBarVisible.set(pastHero && !bookInView);
   }
 
-  /** Not an `href="#book"`: with `<base href="/">` that would resolve to `/#book`. */
+  /**
+   * Scrolls to #book and loads the calendar in the same click: the visitor has asked to
+   * book, so this is their go-ahead to load Google (nothing loads before a click).
+   * Not an `href="#book"`: with `<base href="/">` that would resolve to `/#book`.
+   */
   protected goToBook(section: 'hero' | 'how_it_works' | 'sticky_bar'): void {
     this.#analytics.trackClick(section, 'book');
+    this.calendarShown.set(true);
     this.#document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   protected showCalendar(): void {
     this.#analytics.trackClick('booking', 'show_times');
     this.calendarShown.set(true);
-    afterNextRender(() => this.#document.getElementById('booking-frame')?.focus(), {
+    afterNextRender(() => this.#document.getElementById('booking-frame')?.focus({ preventScroll: true }), {
       injector: this.#injector,
     });
   }

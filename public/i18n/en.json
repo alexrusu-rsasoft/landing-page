@@ -913,7 +913,17 @@
       "q5": "Is a project guaranteed?",
       "a5": "No. We present you to relevant projects, and the partner decides.",
       "q6": "Can I remove my Pitch Pass later?",
-      "a6": "Yes. Write to {{ email }} and we remove it from our channels and ask our partners to delete it."
+      "a6": "Yes. Write to {{ email }} and we remove it from our channels and ask our partners to delete it.",
+      "q7": "Why is it free?",
+      "a7": "Because your Pitch Pass is also a pitch for RSA SOFT: we can send it to our clients to win projects.",
+      "q8": "My projects are under NDA. What can I talk about?",
+      "a8": "Describe your clients by their industry instead of their name, for example \"a German automotive company\".",
+      "q9": "Can I see my recording?",
+      "a9": "Yes, at any time. Right after the session you get private access to the full recording on YouTube. It's unlisted: only people with the link can watch it. Then we edit and publish the public version, with your face and name blurred.",
+      "q10": "What kind of projects are they? Remote, freelance or employed?",
+      "a10": "It varies from project to project.",
+      "q11": "What happens after the recording?",
+      "a11": "We edit your recording so it's engaging, then publish it. We'll let you know when it's ready."
     },
     "book": {
       "title": "Book your Pitch Pass",

@@ -847,90 +847,100 @@
     }
   },
   "pitchPassLanding": {
-    "bookCta": "Book your Pitch Pass",
-    "newTab": "(opens in a new tab)",
+    "bookCta": "Programează-ți Pitch Pass-ul",
+    "newTab": "(se deschide într-un tab nou)",
     "hero": {
-      "eyebrow": "Pitch Pass by RSA SOFT",
-      "title": "Introduce yourself once. Send it to every recruiter.",
-      "text": "Pitch Pass is a 45-minute recorded interview for IT professionals. You pitch your best project, answer a few technical questions and get a link you can send to any recruiter. We also pitch you directly to relevant projects with our partners.",
-      "factsLabel": "At a glance",
-      "fact1": "45 minutes",
-      "fact2": "English, German or Romanian",
-      "fact3": "Free"
+      "eyebrow": "Pitch Pass de la RSA SOFT",
+      "title": "Prezintă-te o singură dată. Trimite-o oricărui recruiter.",
+      "text": "Pitch Pass este un interviu înregistrat de 45 de minute pentru profesioniști IT. Îți prezinți cel mai bun proiect, răspunzi la câteva întrebări tehnice și primești un link pe care îl poți trimite oricărui recruiter. Te propunem și noi direct pentru proiecte potrivite la partenerii noștri.",
+      "factsLabel": "Pe scurt",
+      "fact1": "45 de minute",
+      "fact2": "Engleză, germană sau română",
+      "fact3": "Gratuit"
     },
     "problem": {
-      "title": "You've introduced yourself 7,465 times.",
-      "text": "Every new recruiter asks the same questions: who you are, what you've built, which technologies you know. You answer them again and again. With a Pitch Pass, you answer them once, properly, and send a link the next time someone asks."
+      "title": "Te-ai prezentat deja de 7.465 de ori.",
+      "text": "Fiecare recruiter nou îți pune aceleași întrebări: cine ești, ce ai construit, ce tehnologii știi. Răspunzi la ele iar și iar. Cu un Pitch Pass răspunzi o singură dată, cum trebuie, și data viitoare când te întreabă cineva trimiți un link."
     },
     "how": {
-      "title": "How it works",
-      "s1Title": "Book a slot",
-      "s1Text": "Pick a 45-minute slot in the calendar at the bottom of this page.",
-      "s2Title": "Prepare in about an hour",
-      "s2Text": "We send you a page with everything you need, from what to say to what to wear and how to set up your camera and light.",
-      "s3Title": "Record your Pitch Pass",
-      "s3Text": "In 45 minutes, in English, German or Romanian, you introduce yourself, pitch your most relevant project in 20 minutes using the STAR method and answer 2–3 technical questions.",
-      "s4Title": "Use your link",
-      "s4Text": "Send your Pitch Pass to any recruiter. We pitch you to relevant projects with our partners."
+      "title": "Cum funcționează",
+      "s1Title": "Alege un interval",
+      "s1Text": "Alege un interval de 45 de minute în calendarul de la finalul paginii.",
+      "s2Title": "Pregătește-te în aproximativ o oră",
+      "s2Text": "Îți trimitem o pagină cu tot ce ai nevoie: ce să spui, cum să te îmbraci și cum să-ți pregătești camera și lumina.",
+      "s3Title": "Înregistrează-ți Pitch Pass-ul",
+      "s3Text": "În 45 de minute, în engleză, germană sau română, te prezinți, îți prezinți cel mai relevant proiect în 20 de minute folosind metoda STAR și răspunzi la 2–3 întrebări tehnice.",
+      "s4Title": "Folosește-ți linkul",
+      "s4Text": "Trimite Pitch Pass-ul oricărui recruiter. Noi te propunem pentru proiecte potrivite la partenerii noștri."
     },
     "benefits": {
-      "title": "What you get",
-      "b1": "An evergreen asset: your Pitch Pass link. Do it right once, then keep using it for as long as you want.",
-      "b2": "More chances to land your dream projects.",
-      "b3": "A direct chance at projects with our partners: we pitch you to relevant projects based on your Pitch Pass.",
-      "b4": "A link you can post and share yourself.",
-      "b5": "A way to show your key skills, how you pitch yourself and that you speak your main working language fluently."
+      "title": "Ce primești",
+      "b1": "Un activ care nu expiră: linkul tău Pitch Pass. Îl faci bine o dată, apoi îl folosești cât vrei.",
+      "b2": "Mai multe șanse să ajungi pe proiectele pe care ți le dorești.",
+      "b3": "O șansă directă la proiecte cu partenerii noștri: te propunem pentru proiecte potrivite pe baza Pitch Pass-ului tău.",
+      "b4": "Un link pe care îl poți posta și distribui singur.",
+      "b5": "Un mod de a-ți arăta competențele principale, cum te prezinți și că vorbești fluent limba în care lucrezi."
     },
     "example": {
-      "title": "See a Pitch Pass",
-      "text": "A real Pitch Pass, published with the candidate's face and name hidden.",
-      "videoTitle": "An example Pitch Pass",
-      "play": "Play the example Pitch Pass"
+      "title": "Vezi un Pitch Pass",
+      "text": "Un Pitch Pass real, publicat cu fața și numele candidatului ascunse.",
+      "videoTitle": "Un exemplu de Pitch Pass",
+      "play": "Pornește exemplul de Pitch Pass"
     },
     "cost": {
-      "title": "What it costs you",
-      "c1": "About 1 hour 45 minutes of your time: 1 hour to prepare and 45 minutes to record.",
-      "c2": "Your consent to be recorded and to the use of the recording described below."
+      "title": "Ce te costă",
+      "c1": "Aproximativ 1 oră și 45 de minute din timpul tău: o oră de pregătire și 45 de minute de înregistrare.",
+      "c2": "Acordul tău de a fi înregistrat și pentru folosirea înregistrării, așa cum e descrisă mai jos."
     },
     "data": {
-      "title": "Your data, your choice",
-      "text": "Your Pitch Pass is a recorded interview, so we only record it with your consent.",
-      "d1": "We publish only an anonymized version, with your face and name hidden, on our website and social channels (LinkedIn, Facebook, Instagram, TikTok, Xing, etc.).",
-      "d2": "The full version goes only to our partners and clients who have an NDA with us, to present you for relevant projects.",
-      "d3": "You can withdraw your consent at any time by writing to {{ email }}. We then remove the recording from our channels and ask our partners to delete it.",
-      "privacyLink": "Privacy notice"
+      "title": "Datele tale, alegerea ta",
+      "text": "Pitch Pass-ul tău este un interviu înregistrat, așa că îl înregistrăm doar cu acordul tău.",
+      "d1": "Publicăm doar o versiune anonimizată, cu fața și numele tău ascunse, pe site-ul nostru și pe canalele noastre sociale (LinkedIn, Facebook, Instagram, TikTok, Xing etc.).",
+      "d2": "Versiunea completă ajunge doar la partenerii și clienții care au un NDA cu noi, ca să te prezentăm pentru proiecte potrivite.",
+      "d3": "Îți poți retrage acordul oricând, scriind la {{ email }}. Atunci ștergem înregistrarea de pe canalele noastre și le cerem partenerilor să o șteargă.",
+      "privacyLink": "Nota de confidențialitate"
     },
     "faq": {
-      "title": "FAQ",
-      "q1": "Who is the Pitch Pass for?",
-      "a1": "IT professionals who work in English, German or Romanian and want to be considered for projects with our partners.",
-      "q2": "How long does it take?",
-      "a2": "About 1 hour 45 minutes in total: 1 hour to prepare and 45 minutes to record.",
-      "q3": "Will my current employer see it?",
-      "a3": "Publicly, only the version with your face and name hidden appears. The full version goes only to partners under NDA.",
-      "q4": "I'm not comfortable on camera.",
-      "a4": "That's normal. The preparation page shows you what to do step by step, and there's time for a retake at the end.",
-      "q5": "Is a project guaranteed?",
-      "a5": "No. We present you to relevant projects, and the partner decides.",
-      "q6": "Can I remove my Pitch Pass later?",
-      "a6": "Yes. Write to {{ email }} and we remove it from our channels and ask our partners to delete it."
+      "title": "Întrebări frecvente",
+      "q1": "Pentru cine este Pitch Pass?",
+      "a1": "Pentru profesioniștii IT care lucrează în engleză, germană sau română și vor să fie luați în calcul pentru proiecte cu partenerii noștri.",
+      "q2": "Cât durează?",
+      "a2": "Aproximativ 1 oră și 45 de minute în total: o oră de pregătire și 45 de minute de înregistrare.",
+      "q3": "O să-l vadă angajatorul meu actual?",
+      "a3": "Public apare doar versiunea cu fața și numele tău ascunse. Versiunea completă ajunge doar la parteneri care au semnat un NDA.",
+      "q4": "Nu mă simt confortabil în fața camerei.",
+      "a4": "E normal. Pagina de pregătire îți arată pas cu pas ce să faci, iar la final e timp și pentru o reluare.",
+      "q5": "Am garantat un proiect?",
+      "a5": "Nu. Te prezentăm pentru proiecte potrivite, iar decizia îi aparține partenerului.",
+      "q6": "Îmi pot șterge Pitch Pass-ul mai târziu?",
+      "a6": "Da. Scrie-ne la {{ email }}, îl ștergem de pe canalele noastre și le cerem partenerilor să-l șteargă.",
+      "q7": "De ce este gratuit?",
+      "a7": "Pentru că Pitch Pass-ul tău este și un pitch pentru RSA SOFT: îl putem trimite clienților noștri ca să câștigăm proiecte.",
+      "q8": "Proiectele mele sunt sub NDA. Despre ce pot vorbi?",
+      "a8": "Descrie clienții după industrie, nu după nume, de exemplu „o companie germană din automotive”.",
+      "q9": "Îmi pot vedea înregistrarea?",
+      "a9": "Da, oricând. Imediat după sesiune primești acces privat la înregistrarea completă pe YouTube. Nu e listată public: o pot vedea doar cei care au linkul. Apoi edităm și publicăm versiunea publică, cu fața și numele tău blurate.",
+      "q10": "Ce fel de proiecte sunt? Remote, freelance sau cu angajare?",
+      "a10": "Variază de la un proiect la altul.",
+      "q11": "Ce se întâmplă după înregistrare?",
+      "a11": "Îți edităm înregistrarea ca să fie cât mai captivantă, apoi o publicăm. Te anunțăm când e gata."
     },
     "book": {
-      "title": "Book your Pitch Pass",
-      "text": "Pick a 45-minute slot that suits you. You'll get a calendar invitation, and we'll send you the preparation page before the call.",
-      "showTimes": "Show available times",
-      "frameTitle": "Pitch Pass booking calendar",
-      "fallbackLead": "Calendar not loading?",
-      "fallbackLink": "Open the booking page",
-      "questionsLead": "Questions first? Write to"
+      "title": "Programează-ți Pitch Pass-ul",
+      "text": "Alege un interval de 45 de minute care ți se potrivește. Primești o invitație în calendar, iar înainte de întâlnire îți trimitem pagina de pregătire.",
+      "showTimes": "Arată intervalele disponibile",
+      "frameTitle": "Calendarul de programare Pitch Pass",
+      "fallbackLead": "Nu se încarcă calendarul?",
+      "fallbackLink": "Deschide pagina de programare",
+      "questionsLead": "Ai întrebări înainte? Scrie-ne la"
     },
     "interviewer": {
-      "title": "Your interviewer",
+      "title": "Cine îți ia interviul",
       "name": "Alex Rusu",
       "role": "CEO, RSA SOFT",
-      "photoAlt": "Alex Rusu, CEO of RSA SOFT",
-      "linkedin": "LinkedIn profile"
+      "photoAlt": "Alex Rusu, CEO RSA SOFT",
+      "linkedin": "Profilul de LinkedIn"
     },
-    "stickyFacts": "45 min · Free"
+    "stickyFacts": "45 min · Gratuit"
   }
 }
