@@ -1,6 +1,5 @@
 import { computed, inject, Injectable, PLATFORM_ID, resource } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ExperienceItem } from './experience-item';
 import { ExperienceApi } from './experience-api';
 import { firstValueFrom } from 'rxjs';
 
@@ -16,7 +15,7 @@ export class ExperienceService {
   // occasionally slow third-party API (Apps Script) that a build shouldn't
   // depend on. The client re-fetches on hydration instead.
   readonly experienceResource = resource({
-    loader: async ({ abortSignal }) => {
+    loader: async () => {
       if (!isPlatformBrowser(this.#platformId)) return [];
       const obs = this.#api.fetchExperiences();
       return await firstValueFrom(obs);

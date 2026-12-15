@@ -18,7 +18,7 @@ import {
 } from '../../../core/analytics.service';
 import { CONTACT_ALTERNATIVES } from './contact-alternatives.config';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { isPlatformBrowser, ViewportScroller } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -34,7 +34,6 @@ const CALENDAR_BASE_URL =
 })
 export class Contact implements AfterViewInit, OnDestroy {
   readonly #analytics = inject(AnalyticsService);
-  readonly #viewportScroller = inject(ViewportScroller);
   readonly #breakpointObserver = inject(BreakpointObserver);
   readonly #transloco = inject(TranslocoService);
   readonly #sanitizer = inject(DomSanitizer);
