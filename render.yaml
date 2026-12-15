@@ -16,9 +16,45 @@ services:
       - key: DEVELOPER_PROFILES_API_URL
         sync: false
     routes:
-      # Prerendered routes (dashboard, work-with-alex, contact, legal pages, ...)
-      # are served directly as static files and never hit this rewrite. This
-      # only catches paths with no prerendered file: the API-backed careers
+      # Prerendered pages live at /<route>/index.html. Render serves that file for
+      # /<route>/ but not for /<route> (no trailing slash): without these rules that
+      # URL fell through to the CSR shell below, so link previews (LinkedIn,
+      # WhatsApp) and crawlers got an empty page with the default title and image.
+      # Add a rule here for every new prerendered route.
+      - type: rewrite
+        source: /dashboard
+        destination: /dashboard/index.html
+      - type: rewrite
+        source: /work-with-alex
+        destination: /work-with-alex/index.html
+      - type: rewrite
+        source: /calendar
+        destination: /calendar/index.html
+      - type: rewrite
+        source: /contact
+        destination: /contact/index.html
+      - type: rewrite
+        source: /call-confirmed
+        destination: /call-confirmed/index.html
+      - type: rewrite
+        source: /pitch-pass
+        destination: /pitch-pass/index.html
+      - type: rewrite
+        source: /privacy-policy
+        destination: /privacy-policy/index.html
+      - type: rewrite
+        source: /cookie-policy
+        destination: /cookie-policy/index.html
+      - type: rewrite
+        source: /terms
+        destination: /terms/index.html
+      - type: rewrite
+        source: /legal-notice
+        destination: /legal-notice/index.html
+      - type: rewrite
+        source: /accessibility
+        destination: /accessibility/index.html
+      # The catch-all below only catches paths with no prerendered file: the API-backed careers
       # routes and genuine 404s. It must point at the bare CSR shell rather
       # than the prerendered homepage — routing a mismatched URL to the
       # homepage's baked-in HTML causes a hydration mismatch (a flash of

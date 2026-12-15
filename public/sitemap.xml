@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rsasoft.ro/</loc>
+    <loc>https://www.rsasoft.ro/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/careers</loc>
+    <loc>https://www.rsasoft.ro/careers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/contact</loc>
+    <loc>https://www.rsasoft.ro/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/pitch-pass</loc>
+    <loc>https://www.rsasoft.ro/pitch-pass</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/privacy-policy</loc>
+    <loc>https://www.rsasoft.ro/privacy-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/cookie-policy</loc>
+    <loc>https://www.rsasoft.ro/cookie-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/terms</loc>
+    <loc>https://www.rsasoft.ro/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://rsasoft.ro/legal-notice</loc>
+    <loc>https://www.rsasoft.ro/legal-notice</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

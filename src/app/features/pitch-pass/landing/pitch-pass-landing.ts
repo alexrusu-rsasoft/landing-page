@@ -36,8 +36,8 @@ export const PITCH_PASS_CONFIG = {
   CONTACT_EMAIL: 'contact@example.com',
 } as const;
 
-const PAGE_URL = 'https://rsasoft.ro/pitch-pass';
-const DEFAULT_OG_IMAGE = 'https://rsasoft.ro/og-image.png?v=2';
+const PAGE_URL = 'https://www.rsasoft.ro/pitch-pass';
+const DEFAULT_OG_IMAGE = 'https://www.rsasoft.ro/og-image.png?v=2';
 const TITLE = 'Pitch Pass | RSA SOFT';
 const DESCRIPTION =
   'Introduce yourself once and send it to every recruiter. Pitch Pass is a one-hour recorded interview for IT professionals, by RSA SOFT.';
