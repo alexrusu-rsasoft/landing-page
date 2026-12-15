@@ -18,7 +18,9 @@
   <p class="text-base leading-8 text-slate-600 sm:text-lg">
     {{ 'pitchPassLanding.hero.text' | transloco }}
   </p>
-  <ng-container *ngTemplateOutlet="bookButton; context: { section: 'hero' }" />
+  <div id="hero-cta">
+    <ng-container *ngTemplateOutlet="bookButton; context: { section: 'hero' }" />
+  </div>
   <ul class="flex flex-wrap gap-2" [attr.aria-label]="'pitchPassLanding.hero.factsLabel' | transloco">
     @for (n of [1, 2, 3]; track n) {
     <li class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
@@ -135,6 +137,27 @@
   </a>
 </section>
 
+<!-- Who records it -->
+<section class="mt-16 max-w-3xl sm:mt-24" appTrackSectionView="interviewer">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+    {{ 'pitchPassLanding.interviewer.title' | transloco }}
+  </h2>
+  <div class="mt-6 flex items-center gap-5 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70 sm:p-6">
+    <img src="/alex-rusu-pitch-pass.jpg" width="96" height="96" loading="lazy"
+      [alt]="'pitchPassLanding.interviewer.photoAlt' | transloco"
+      class="h-20 w-20 flex-none rounded-full object-cover sm:h-24 sm:w-24" />
+    <div class="min-w-0">
+      <p class="text-lg font-semibold text-slate-950">{{ 'pitchPassLanding.interviewer.name' | transloco }}</p>
+      <p class="text-sm text-slate-600">{{ 'pitchPassLanding.interviewer.role' | transloco }}</p>
+      <a [href]="config.INTERVIEWER_LINKEDIN_URL" target="_blank" rel="noopener" (click)="track('interviewer', 'linkedin')"
+        class="mt-2 inline-flex text-sm font-semibold text-primary underline underline-offset-2 hover:text-slate-950">
+        {{ 'pitchPassLanding.interviewer.linkedin' | transloco }}
+        <span class="sr-only">{{ 'pitchPassLanding.newTab' | transloco }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- 8. FAQ -->
 <section class="mt-16 max-w-3xl space-y-6 sm:mt-24" appTrackSectionView="faq">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -194,3 +217,16 @@
       class="font-semibold text-primary underline underline-offset-2 hover:text-slate-950">{{ config.CONTACT_EMAIL }}</a>.
   </p>
 </section>
+
+<!-- Mobile booking bar (the navbar CTA only shows from xl up). Hidden while the cookie banner is open. -->
+@if (stickyBarVisible() && !cookieConsent.bannerVisible()) {
+<div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur xl:hidden">
+  <div class="flex items-center gap-3 pr-16">
+    <button type="button" (click)="goToBook('sticky_bar')"
+      class="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
+      {{ 'pitchPassLanding.bookCta' | transloco }}
+    </button>
+    <span class="hidden text-xs font-semibold text-slate-600 sm:inline">{{ 'pitchPassLanding.stickyFacts' | transloco }}</span>
+  </div>
+</div>
+}

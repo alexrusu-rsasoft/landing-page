@@ -79,6 +79,8 @@ export type AnalyticsSection =
   | 'how_it_works'
   | 'benefits'
   | 'cost'
+  | 'interviewer'
+  | 'sticky_bar' // mobile booking bar on /pitch-pass
   | 'consent'
   | 'footer';
 

@@ -12,6 +12,7 @@ import { DomSanitizer, Meta } from '@angular/platform-browser';
 import { NgTemplateOutlet } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AnalyticsService } from '../../../core/analytics.service';
+import { CookieConsentService } from '../../../core/cookie-consent/cookie-consent.service';
 import { TrackSectionViewDirective } from '../../../shared/analytics/track-section-view.directive';
 
 /**
@@ -34,6 +35,8 @@ export const PITCH_PASS_CONFIG = {
   PRIVACY_EMAIL: 'alex.rusu@rsasoft.ro',
   /** Where candidates send questions before booking. */
   CONTACT_EMAIL: 'alex.rusu@rsasoft.ro',
+  /** Shown in the "Your interviewer" block. */
+  INTERVIEWER_LINKEDIN_URL: 'https://www.linkedin.com/in/alexrusu-rsa/',
 } as const;
 
 const PAGE_URL = 'https://www.rsasoft.ro/pitch-pass';
@@ -100,6 +103,9 @@ export class PitchPassLanding {
     PITCH_PASS_CONFIG.BOOKING_EMBED_URL,
   );
   protected readonly calendarShown = signal(false);
+  protected readonly cookieConsent = inject(CookieConsentService);
+  /** Mobile booking bar: shown once the hero is scrolled past, hidden while #book is on screen. */
+  protected readonly stickyBarVisible = signal(false);
 
   protected readonly steps = [1, 2, 3, 4];
   protected readonly benefits = [1, 2, 3, 4, 5];
@@ -109,10 +115,37 @@ export class PitchPassLanding {
 
   constructor() {
     this.#applyMeta();
+    let frame = 0;
+    const onScroll = (): void => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        this.#updateStickyBar();
+      });
+    };
+    afterNextRender(() => {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+    inject(DestroyRef).onDestroy(() => {
+      if (typeof window === 'undefined') return;
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    });
+  }
+
+  /** Measured on scroll, not with an IntersectionObserver: hydration swaps the DOM once (see call-confirmed). */
+  #updateStickyBar(): void {
+    const hero = this.#document.getElementById('hero-cta');
+    const book = this.#document.getElementById('book');
+    if (!hero || !book) return;
+    const pastHero = hero.getBoundingClientRect().bottom < 0;
+    const bookInView = book.getBoundingClientRect().top < window.innerHeight;
+    this.stickyBarVisible.set(pastHero && !bookInView);
   }
 
   /** Not an `href="#book"`: with `<base href="/">` that would resolve to `/#book`. */
-  protected goToBook(section: 'hero' | 'how_it_works'): void {
+  protected goToBook(section: 'hero' | 'how_it_works' | 'sticky_bar'): void {
     this.#analytics.trackClick(section, 'book');
     this.#document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -131,8 +164,8 @@ export class PitchPassLanding {
   }
 
   protected track(
-    section: 'booking' | 'consent' | 'featured_video',
-    cta: 'booking_link' | 'email' | 'privacy_notice' | 'video',
+    section: 'booking' | 'consent' | 'featured_video' | 'interviewer',
+    cta: 'booking_link' | 'email' | 'privacy_notice' | 'video' | 'linkedin',
   ): void {
     this.#analytics.trackClick(section, cta);
   }

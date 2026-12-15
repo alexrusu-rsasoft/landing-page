@@ -923,6 +923,14 @@
       "fallbackLead": "Calendar not loading?",
       "fallbackLink": "Open the booking page",
       "questionsLead": "Questions first? Write to"
-    }
+    },
+    "interviewer": {
+      "title": "Your interviewer",
+      "name": "Alex Rusu",
+      "role": "CEO, RSA SOFT",
+      "photoAlt": "Alex Rusu, CEO of RSA SOFT",
+      "linkedin": "LinkedIn profile"
+    },
+    "stickyFacts": "45 min · Free"
   }
 }
