@@ -27,6 +27,7 @@ export type AnalyticsPage =
   | 'contact'
   | 'calendar'
   | 'call_confirmed'
+  | 'pitch_pass' // /pitch-pass
   | 'legal' // privacy policy, cookie policy, terms, legal notice, accessibility
   | 'not_found';
 
@@ -73,6 +74,12 @@ export type AnalyticsSection =
   | 'results'
   | 'before_call'
   | 'progress' // sticky step tracker on /call-confirmed
+  // /pitch-pass (hero, featured_video, faq, booking are shared with the pages above)
+  | 'problem'
+  | 'how_it_works'
+  | 'benefits'
+  | 'cost'
+  | 'consent'
   | 'footer';
 
 /** What was clicked: the `<cta>` in `<page>_<section>_<cta>_click`. */
@@ -95,6 +102,11 @@ export type AnalyticsCta =
   | 'step' // a checkpoint in the progress tracker
   | 'next' // carousel arrows
   | 'prev'
+  | 'video' // played the example video on /pitch-pass
+  | 'privacy_notice'
+  | 'book' // "Book your Pitch Pass": scrolls to #book
+  | 'show_times' // loads the booking calendar
+  | 'booking_link' // fallback link to the Google booking page
   | ContactChannel;
 
 export type ContactChannel = 'phone' | 'email' | 'whatsapp' | 'linkedin' | 'xing';
@@ -121,6 +133,8 @@ export function pageForPath(url: string): AnalyticsPage {
       return 'calendar';
     case 'call-confirmed':
       return 'call_confirmed';
+    case 'pitch-pass':
+      return 'pitch_pass';
     case 'privacy-policy':
     case 'cookie-policy':
     case 'terms':

@@ -56,6 +56,12 @@ export const routes: Routes = [
     data: { titleKey: 'meta.callConfirmed' },
   },
   {
+    path: 'pitch-pass',
+    loadComponent: () =>
+      import('./features/pitch-pass/landing/pitch-pass-landing').then((c) => c.PitchPassLanding),
+    data: { titleKey: 'meta.pitchPass' },
+  },
+  {
     path: 'privacy-policy',
     loadComponent: () =>
       import('./features/legal/privacy-policy/privacy-policy').then((c) => c.PrivacyPolicy),
