@@ -852,9 +852,9 @@
     "hero": {
       "eyebrow": "Pitch Pass by RSA SOFT",
       "title": "Introduce yourself once. Send it to every recruiter.",
-      "text": "Pitch Pass is a one-hour recorded interview for IT professionals. You pitch your best project, answer a few technical questions and get a link you can send to any recruiter. We also pitch you directly to relevant projects with our partners.",
+      "text": "Pitch Pass is a 45-minute recorded interview for IT professionals. You pitch your best project, answer a few technical questions and get a link you can send to any recruiter. We also pitch you directly to relevant projects with our partners.",
       "factsLabel": "At a glance",
-      "fact1": "60 minutes",
+      "fact1": "45 minutes",
       "fact2": "English, German or Romanian",
       "fact3": "Free"
     },
@@ -865,11 +865,11 @@
     "how": {
       "title": "How it works",
       "s1Title": "Book a slot",
-      "s1Text": "Pick a 60-minute slot in the calendar at the bottom of this page.",
+      "s1Text": "Pick a 45-minute slot in the calendar at the bottom of this page.",
       "s2Title": "Prepare in about an hour",
       "s2Text": "We send you a page with everything you need, from what to say to what to wear and how to set up your camera and light.",
       "s3Title": "Record your Pitch Pass",
-      "s3Text": "In 60 minutes, in English, German or Romanian, you introduce yourself, pitch your most relevant project in 20 minutes using the STAR method and answer 2–3 technical questions.",
+      "s3Text": "In 45 minutes, in English, German or Romanian, you introduce yourself, pitch your most relevant project in 20 minutes using the STAR method and answer 2–3 technical questions.",
       "s4Title": "Use your link",
       "s4Text": "Send your Pitch Pass to any recruiter. We pitch you to relevant projects with our partners."
     },
@@ -889,7 +889,7 @@
     },
     "cost": {
       "title": "What it costs you",
-      "c1": "2 hours of your time: 1 hour to prepare and 1 hour to record.",
+      "c1": "About 1 hour 45 minutes of your time: 1 hour to prepare and 45 minutes to record.",
       "c2": "Your consent to be recorded and to the use of the recording described below."
     },
     "data": {
@@ -905,7 +905,7 @@
       "q1": "Who is the Pitch Pass for?",
       "a1": "IT professionals who work in English, German or Romanian and want to be considered for projects with our partners.",
       "q2": "How long does it take?",
-      "a2": "About 2 hours in total: 1 hour to prepare and 1 hour to record.",
+      "a2": "About 1 hour 45 minutes in total: 1 hour to prepare and 45 minutes to record.",
       "q3": "Will my current employer see it?",
       "a3": "Publicly, only the version with your face and name hidden appears. The full version goes only to partners under NDA.",
       "q4": "I'm not comfortable on camera.",
@@ -917,7 +917,7 @@
     },
     "book": {
       "title": "Book your Pitch Pass",
-      "text": "Pick a 60-minute slot that suits you. You'll get a calendar invitation, and we'll send you the preparation page before the call.",
+      "text": "Pick a 45-minute slot that suits you. You'll get a calendar invitation, and we'll send you the preparation page before the call.",
       "showTimes": "Show available times",
       "frameTitle": "Pitch Pass booking calendar",
       "fallbackLead": "Calendar not loading?",

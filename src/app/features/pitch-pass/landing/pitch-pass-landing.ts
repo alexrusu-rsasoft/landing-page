@@ -27,20 +27,20 @@ export const PITCH_PASS_CONFIG = {
   /** YouTube or Vimeo link to an anonymized example. Empty hides the "See a Pitch Pass" section. */
   EXAMPLE_VIDEO_URL: '',
   /** Absolute URL of the share image (1200×630). Empty uses the site's default og-image.png. */
-  OG_IMAGE_URL: '',
+  OG_IMAGE_URL: 'https://www.rsasoft.ro/pitch-pass-og.png',
   /** PLACEHOLDER: link to the Pitch Pass privacy notice. */
   PRIVACY_NOTICE_URL: '/privacy-policy',
-  /** PLACEHOLDER: where candidates withdraw consent. */
-  PRIVACY_EMAIL: 'privacy@example.com',
-  /** PLACEHOLDER: where candidates send questions before booking. */
-  CONTACT_EMAIL: 'contact@example.com',
+  /** Where candidates withdraw consent. */
+  PRIVACY_EMAIL: 'alex.rusu@rsasoft.ro',
+  /** Where candidates send questions before booking. */
+  CONTACT_EMAIL: 'alex.rusu@rsasoft.ro',
 } as const;
 
 const PAGE_URL = 'https://www.rsasoft.ro/pitch-pass';
 const DEFAULT_OG_IMAGE = 'https://www.rsasoft.ro/og-image.png?v=2';
 const TITLE = 'Pitch Pass | RSA SOFT';
 const DESCRIPTION =
-  'Introduce yourself once and send it to every recruiter. Pitch Pass is a one-hour recorded interview for IT professionals, by RSA SOFT.';
+  'Introduce yourself once and send it to every recruiter. Pitch Pass is a 45-minute recorded interview for IT professionals, by RSA SOFT.';
 
 /**
  * Turns a YouTube or Vimeo link into a no-tracking player URL (youtube-nocookie.com,
