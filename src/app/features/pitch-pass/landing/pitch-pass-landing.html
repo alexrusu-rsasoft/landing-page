@@ -7,21 +7,24 @@
   </button>
 </ng-template>
 
+<!-- From md up every section shares one centered axis, in three widths: 3xl for text and boxes,
+     4xl for videos, full for cards and the calendar. Lists stay left-aligned. Phones: all left. -->
+
 <!-- 1. Hero -->
-<section class="max-w-3xl space-y-6 pt-6 sm:pt-12" appTrackSectionView="hero">
+<section class="mx-auto max-w-3xl space-y-6 pt-6 sm:pt-12 md:text-center" appTrackSectionView="hero">
   <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
     {{ 'pitchPassLanding.hero.eyebrow' | transloco }}
   </p>
-  <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+  <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl md:text-balance">
     {{ 'pitchPassLanding.hero.title' | transloco }}
   </h1>
-  <p class="text-base leading-8 text-slate-600 sm:text-lg">
+  <p class="text-base leading-8 text-slate-600 sm:text-lg md:text-balance">
     {{ 'pitchPassLanding.hero.text' | transloco }}
   </p>
   <div id="hero-cta">
     <ng-container *ngTemplateOutlet="bookButton; context: { section: 'hero' }" />
   </div>
-  <ul class="flex flex-wrap gap-2" [attr.aria-label]="'pitchPassLanding.hero.factsLabel' | transloco">
+  <ul class="flex flex-wrap gap-2 md:justify-center" [attr.aria-label]="'pitchPassLanding.hero.factsLabel' | transloco">
     @for (n of [1, 2, 3]; track n) {
     <li class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
       {{ 'pitchPassLanding.hero.fact' + n | transloco }}
@@ -37,7 +40,7 @@
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
     {{ 'pitchPassLanding.intro.title' | transloco }}
   </h2>
-  <p class="mt-4 text-base leading-8 text-slate-600 sm:text-lg md:mx-auto md:max-w-2xl">
+  <p class="mt-4 text-base leading-8 text-slate-600 sm:text-lg md:mx-auto md:max-w-2xl md:text-balance">
     {{ 'pitchPassLanding.intro.text' | transloco }}
   </p>
   <div class="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-slate-950 md:mt-8">
@@ -50,16 +53,16 @@
 }
 
 <!-- 2. The problem -->
-<section class="mt-16 max-w-3xl space-y-4 sm:mt-24" appTrackSectionView="problem">
+<section class="mx-auto mt-16 max-w-3xl space-y-4 sm:mt-24 md:text-center" appTrackSectionView="problem">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
     {{ 'pitchPassLanding.problem.title' | transloco }}
   </h2>
-  <p class="text-base leading-8 text-slate-600 sm:text-lg">{{ 'pitchPassLanding.problem.text' | transloco }}</p>
+  <p class="text-base leading-8 text-slate-600 sm:text-lg md:mx-auto md:max-w-2xl md:text-balance">{{ 'pitchPassLanding.problem.text' | transloco }}</p>
 </section>
 
 <!-- 3. How it works -->
 <section class="mt-16 space-y-8 sm:mt-24" appTrackSectionView="how_it_works">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.how.title' | transloco }}
   </h2>
   <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -72,17 +75,19 @@
     </li>
     }
   </ol>
-  <ng-container *ngTemplateOutlet="bookButton; context: { section: 'how_it_works' }" />
+  <div class="md:text-center">
+    <ng-container *ngTemplateOutlet="bookButton; context: { section: 'how_it_works' }" />
+  </div>
 </section>
 
 <!-- 4. What you get -->
 <section class="mt-16 space-y-6 sm:mt-24" appTrackSectionView="benefits">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.benefits.title' | transloco }}
   </h2>
   <ul class="grid gap-3 sm:grid-cols-2">
     @for (n of benefits; track n) {
-    <li class="flex gap-3 rounded-2xl bg-white p-5 text-base leading-7 text-slate-700 shadow-sm shadow-slate-200/70">
+    <li class="flex gap-3 rounded-2xl bg-white p-5 text-base leading-7 text-slate-700 shadow-sm shadow-slate-200/70 md:last:odd:col-span-2 md:last:odd:mx-auto md:last:odd:w-[calc(50%-0.375rem)]">
       <svg viewBox="0 0 24 24" class="mt-1 h-5 w-5 flex-none text-primary" fill="none" stroke="currentColor"
         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 6 9 17l-5-5" />
@@ -110,15 +115,16 @@
 }
 
 <!-- 6. What it costs you -->
-<section class="mt-16 max-w-3xl space-y-6 sm:mt-24" appTrackSectionView="cost">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+<section class="mx-auto mt-16 max-w-3xl space-y-6 sm:mt-24 md:rounded-3xl md:bg-white md:p-10 md:shadow-sm md:shadow-slate-200/70"
+  appTrackSectionView="cost">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.cost.title' | transloco }}
   </h2>
   <ul class="space-y-3">
     @for (n of costs; track n) {
     <li class="flex gap-3 text-base leading-7 text-slate-700">
       <span class="mt-2.5 h-2 w-2 flex-none rounded-full bg-primary" aria-hidden="true"></span>
-      <span>{{ 'pitchPassLanding.cost.c' + n | transloco }}</span>
+      <span class="md:text-pretty">{{ 'pitchPassLanding.cost.c' + n | transloco }}</span>
     </li>
     }
   </ul>
@@ -127,10 +133,10 @@
 <!-- 7. Your data, your choice -->
 <section class="mx-auto mt-16 max-w-3xl space-y-6 rounded-3xl bg-white p-6 shadow-sm shadow-slate-200/70 sm:mt-24 sm:p-10"
   appTrackSectionView="consent">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.data.title' | transloco }}
   </h2>
-  <p class="text-base leading-8 text-slate-600">{{ 'pitchPassLanding.data.text' | transloco }}</p>
+  <p class="text-base leading-8 text-slate-600 md:text-center md:text-balance">{{ 'pitchPassLanding.data.text' | transloco }}</p>
   <ul class="space-y-3">
     @for (n of dataItems; track n) {
     <li class="flex gap-3 text-base leading-7 text-slate-700">
@@ -140,7 +146,7 @@
     }
   </ul>
   <a [href]="config.PRIVACY_NOTICE_URL" (click)="track('consent', 'privacy_notice')"
-    class="inline-flex font-semibold text-primary underline underline-offset-4 hover:text-slate-950">
+    class="inline-flex font-semibold text-primary underline underline-offset-4 hover:text-slate-950 md:mx-auto md:flex md:w-fit">
     {{ 'pitchPassLanding.data.privacyLink' | transloco }}
   </a>
 </section>
@@ -150,7 +156,7 @@
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.interviewer.title' | transloco }}
   </h2>
-  <div class="mt-6 flex items-center gap-5 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70 sm:p-6">
+  <div class="mt-6 flex items-center gap-5 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70 sm:p-6 md:justify-center">
     <img src="/alex-rusu-pitch-pass.jpg" width="96" height="96" loading="lazy"
       [alt]="'pitchPassLanding.interviewer.photoAlt' | transloco"
       class="h-20 w-20 flex-none rounded-full object-cover sm:h-24 sm:w-24" />
@@ -191,12 +197,12 @@
 </section>
 
 <!-- 9. Book -->
-<section id="book" class="mb-8 mt-16 scroll-mt-24 space-y-6 sm:mt-24" appTrackSectionView="booking">
-  <div class="max-w-3xl space-y-4">
+<section id="book" class="mb-8 mt-16 scroll-mt-24 space-y-6 sm:mt-24 md:text-center" appTrackSectionView="booking">
+  <div class="mx-auto max-w-3xl space-y-4">
     <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
       {{ 'pitchPassLanding.book.title' | transloco }}
     </h2>
-    <p class="text-base leading-8 text-slate-600">{{ 'pitchPassLanding.book.text' | transloco }}</p>
+    <p class="text-base leading-8 text-slate-600 md:text-balance">{{ 'pitchPassLanding.book.text' | transloco }}</p>
   </div>
 
   @if (calendarShown()) {
