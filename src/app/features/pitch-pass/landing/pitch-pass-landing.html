@@ -32,12 +32,14 @@
 
 <!-- Alex explains the Pitch Pass. Loads from YouTube only after a click; the poster is ours. -->
 @if (introSrc) {
-<section class="mt-16 max-w-3xl space-y-4 sm:mt-24" appTrackSectionView="intro_video">
+<section class="mx-auto mt-16 max-w-4xl sm:mt-24 md:text-center" appTrackSectionView="intro_video">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
     {{ 'pitchPassLanding.intro.title' | transloco }}
   </h2>
-  <p class="text-base leading-8 text-slate-600 sm:text-lg">{{ 'pitchPassLanding.intro.text' | transloco }}</p>
-  <div class="relative aspect-video overflow-hidden rounded-2xl bg-slate-950">
+  <p class="mt-4 text-base leading-8 text-slate-600 sm:text-lg md:mx-auto md:max-w-2xl">
+    {{ 'pitchPassLanding.intro.text' | transloco }}
+  </p>
+  <div class="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-slate-950 md:mt-8">
     @if (introLoaded()) {
     <iframe id="intro-frame" class="absolute inset-0 h-full w-full" [src]="introSrc"
       [title]="'pitchPassLanding.intro.videoTitle' | transloco"
@@ -112,12 +114,12 @@
 
 <!-- 5. See a Pitch Pass (only when EXAMPLE_VIDEO_URL is set) -->
 @if (exampleSrc) {
-<section class="mt-16 max-w-3xl space-y-6 sm:mt-24" appTrackSectionView="featured_video">
+<section class="mx-auto mt-16 max-w-4xl sm:mt-24 md:text-center" appTrackSectionView="featured_video">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
     {{ 'pitchPassLanding.example.title' | transloco }}
   </h2>
-  <p class="text-base leading-8 text-slate-600">{{ 'pitchPassLanding.example.text' | transloco }}</p>
-  <div class="relative aspect-video overflow-hidden rounded-2xl bg-slate-950">
+  <p class="mt-4 text-base leading-8 text-slate-600">{{ 'pitchPassLanding.example.text' | transloco }}</p>
+  <div class="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-slate-950 md:mt-8">
     @if (exampleLoaded()) {
     <iframe class="absolute inset-0 h-full w-full" [src]="exampleSrc" [title]="'pitchPassLanding.example.videoTitle' | transloco"
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen
