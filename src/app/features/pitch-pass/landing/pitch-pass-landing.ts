@@ -3,16 +3,18 @@ import {
   Component,
   DOCUMENT,
   DestroyRef,
-  Injector,
   afterNextRender,
+  computed,
   inject,
   signal,
 } from '@angular/core';
 import { DomSanitizer, Meta, type SafeResourceUrl } from '@angular/platform-browser';
 import { NgTemplateOutlet } from '@angular/common';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AnalyticsService } from '../../../core/analytics.service';
 import { CookieConsentService } from '../../../core/cookie-consent/cookie-consent.service';
+import { PitchPassBooking } from './pitch-pass-booking.service';
 import { TrackSectionViewDirective } from '../../../shared/analytics/track-section-view.directive';
 
 /**
@@ -20,7 +22,7 @@ import { TrackSectionViewDirective } from '../../../shared/analytics/track-secti
  * public/i18n/*.json under `pitchPassLanding`.
  */
 export const PITCH_PASS_CONFIG = {
-  /** Google Calendar appointment schedule, inline embed URL (keep `?gv=true`). Loaded only after "Show available times". */
+  /** Google Calendar appointment schedule, inline embed URL (keep `?gv=true`). Loaded only after a click on a booking button. */
   BOOKING_EMBED_URL:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1oNiQhHC7KJpRnRhmru-37TUJb5Ft28IJWlqg2p8tptB6dcKVmBWVB5kJVDj7DCyn3cmDBixWK?gv=true',
   /** Public booking page, opened in a new tab by the fallback link under the calendar. */
@@ -91,7 +93,6 @@ export function videoEmbedUrl(link: string): string | null {
 export class PitchPassLanding {
   readonly #analytics = inject(AnalyticsService);
   readonly #document = inject(DOCUMENT);
-  readonly #injector = inject(Injector);
 
   protected readonly config = PITCH_PASS_CONFIG;
   readonly #sanitizer = inject(DomSanitizer);
@@ -99,17 +100,27 @@ export class PitchPassLanding {
   protected readonly exampleSrc = this.#videoSrc(PITCH_PASS_CONFIG.EXAMPLE_VIDEO_URL);
   /** Same for INTRO_VIDEO_URL. */
   protected readonly introSrc = this.#videoSrc(PITCH_PASS_CONFIG.INTRO_VIDEO_URL);
-  protected readonly bookingSrc = this.#sanitizer.bypassSecurityTrustResourceUrl(
-    PITCH_PASS_CONFIG.BOOKING_EMBED_URL,
+  readonly #transloco = inject(TranslocoService);
+  readonly #activeLang = toSignal(this.#transloco.langChanges$, {
+    initialValue: this.#transloco.getActiveLang(),
+  });
+  /** Google's calendar in the language of the page. */
+  protected readonly bookingSrc = computed(() =>
+    this.#sanitizer.bypassSecurityTrustResourceUrl(
+      `${PITCH_PASS_CONFIG.BOOKING_EMBED_URL}&hl=${encodeURIComponent(this.#activeLang())}`,
+    ),
   );
-  protected readonly calendarShown = signal(false);
+  protected readonly booking = inject(PitchPassBooking);
+  /** Hides the loading message behind the calendar. */
+  protected readonly calendarLoaded = signal(false);
   protected readonly cookieConsent = inject(CookieConsentService);
   /** Mobile booking bar: shown once the hero is scrolled past, hidden while #book is on screen. */
   protected readonly stickyBarVisible = signal(false);
 
   protected readonly steps = [1, 2, 3, 4];
   protected readonly benefits = [1, 2, 3, 4, 5];
-  protected readonly costs = [1, 2];
+  /** Display order; the numbers are the copy keys (cost.c3 …). */
+  protected readonly costs = [3, 1, 2];
   protected readonly dataItems = [1, 2, 3];
   /** Display order; the numbers are the copy keys (faq.q7 …) and the analytics labels. */
   protected readonly faqs = [1, 7, 2, 3, 8, 4, 9, 11, 5, 10, 6];
@@ -138,6 +149,7 @@ export class PitchPassLanding {
       onScroll();
     });
     inject(DestroyRef).onDestroy(() => {
+      this.booking.reset();
       if (typeof window === 'undefined') return;
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('scroll', onScroll);
@@ -155,23 +167,20 @@ export class PitchPassLanding {
     this.stickyBarVisible.set(pastHero && !bookInView);
   }
 
-  /**
-   * Scrolls to #book and loads the calendar in the same click: the visitor has asked to
-   * book, so this is their go-ahead to load Google (nothing loads before a click).
-   * Not an `href="#book"`: with `<base href="/">` that would resolve to `/#book`.
-   */
-  protected goToBook(section: 'hero' | 'how_it_works' | 'sticky_bar'): void {
+  /** The visitor has asked to book: that click is also the go-ahead to load Google's calendar. */
+  protected goToBook(section: 'hero' | 'intro_video' | 'how_it_works' | 'sticky_bar'): void {
     this.#analytics.trackClick(section, 'book');
-    this.calendarShown.set(true);
-    this.#document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.booking.open();
   }
 
   protected showCalendar(): void {
     this.#analytics.trackClick('booking', 'show_times');
-    this.calendarShown.set(true);
-    afterNextRender(() => this.#document.getElementById('booking-frame')?.focus({ preventScroll: true }), {
-      injector: this.#injector,
-    });
+    this.booking.open();
+  }
+
+  /** Browsers also fire `load` for the empty frame, before it gets its address. */
+  protected onCalendarLoad(event: Event): void {
+    if ((event.target as HTMLIFrameElement).src) this.calendarLoaded.set(true);
   }
 
   #videoSrc(link: string): SafeResourceUrl | null {

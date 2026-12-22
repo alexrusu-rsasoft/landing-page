@@ -847,12 +847,18 @@
     }
   },
   "pitchPassLanding": {
-    "bookCta": "Book your Pitch Pass",
+    "cta": {
+      "navbar": "Book a slot",
+      "hero": "Book your free Pitch Pass",
+      "intro_video": "Get my Pitch Pass",
+      "how_it_works": "Start with step 1",
+      "sticky_bar": "See open slots"
+    },
     "newTab": "(opens in a new tab)",
     "hero": {
       "eyebrow": "Pitch Pass by RSA SOFT",
       "title": "Introduce yourself once. Send it to every recruiter.",
-      "text": "Pitch Pass is a 45-minute recorded interview for IT professionals. You pitch your best project, answer a few technical questions and get a link you can send to any recruiter. We also pitch you directly to relevant projects with our partners.",
+      "text": "Pitch Pass is a 45-minute recorded interview for IT professionals. You get a link you can send to any recruiter, and we pitch you directly to relevant projects with our partners.",
       "factsLabel": "At a glance",
       "fact1": "45 minutes",
       "fact2": "English, German or Romanian",
@@ -884,13 +890,13 @@
     "example": {
       "title": "See a Pitch Pass",
       "text": "A real Pitch Pass, published with the candidate's face and name hidden.",
-      "videoTitle": "An example Pitch Pass",
-      "play": "Play the example Pitch Pass"
+      "videoTitle": "An example Pitch Pass"
     },
     "cost": {
       "title": "What it costs you",
       "c1": "About 1 hour 45 minutes of your time: 1 hour to prepare and 45 minutes to record.",
-      "c2": "Your consent to be recorded and to the use of the recording described below."
+      "c2": "Your consent to be recorded and to the use of the recording described below.",
+      "c3": "€0. Pitch Pass is free."
     },
     "data": {
       "title": "Your data, your choice",
@@ -927,12 +933,13 @@
     },
     "book": {
       "title": "Book your Pitch Pass",
-      "text": "Pick a 45-minute slot that suits you. You'll get a calendar invitation, and we'll send you the preparation page before the call.",
+      "text": "Pick a 45-minute slot and enter your name and email. You'll get a calendar invitation and, before the call, the preparation page.",
       "showTimes": "Show available times",
       "frameTitle": "Pitch Pass booking calendar",
       "fallbackLead": "Calendar not loading?",
       "fallbackLink": "Open the booking page",
-      "questionsLead": "Questions first? Write to"
+      "questionsLead": "Questions first? Write to",
+      "loading": "Loading the calendar…"
     },
     "interviewer": {
       "title": "Your interviewer",
@@ -945,8 +952,7 @@
     "intro": {
       "title": "Pitch Pass in 3 minutes",
       "text": "One question cost Alex Rusu a project worth more than €8,200 a month: \"Tell me about yourself.\" That's why we built Pitch Pass.",
-      "videoTitle": "Alex Rusu explains Pitch Pass",
-      "play": "Watch the video"
+      "videoTitle": "Alex Rusu explains Pitch Pass"
     }
   }
 }

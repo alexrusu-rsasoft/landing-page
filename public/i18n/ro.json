@@ -847,12 +847,18 @@
     }
   },
   "pitchPassLanding": {
-    "bookCta": "Programează-ți Pitch Pass-ul",
+    "cta": {
+      "navbar": "Programează-te",
+      "hero": "Rezervă-ți Pitch Pass-ul gratuit",
+      "intro_video": "Vreau Pitch Pass-ul meu",
+      "how_it_works": "Începe cu pasul 1",
+      "sticky_bar": "Vezi orele libere"
+    },
     "newTab": "(se deschide într-un tab nou)",
     "hero": {
       "eyebrow": "Pitch Pass de la RSA SOFT",
       "title": "Prezintă-te o singură dată. Trimite-o oricărui recruiter.",
-      "text": "Pitch Pass este un interviu înregistrat de 45 de minute pentru profesioniști IT. Îți prezinți cel mai bun proiect, răspunzi la câteva întrebări tehnice și primești un link pe care îl poți trimite oricărui recruiter. Te propunem și noi direct pentru proiecte potrivite la partenerii noștri.",
+      "text": "Pitch Pass este un interviu înregistrat de 45 de minute pentru profesioniști IT. Primești un link pe care îl trimiți oricărui recruiter, iar noi te propunem direct pentru proiecte potrivite la partenerii noștri.",
       "factsLabel": "Pe scurt",
       "fact1": "45 de minute",
       "fact2": "Engleză, germană sau română",
@@ -868,7 +874,7 @@
       "s1Text": "Alege un interval de 45 de minute în calendarul de la finalul paginii.",
       "s2Title": "Pregătește-te în aproximativ o oră",
       "s2Text": "Îți trimitem o pagină cu tot ce ai nevoie: ce să spui, cum să te îmbraci și cum să-ți pregătești camera și lumina.",
-      "s3Title": "Înregistrează-ți Pitch Pass-ul",
+      "s3Title": "Înregistrează‑ți Pitch Pass-ul",
       "s3Text": "În 45 de minute, în engleză, germană sau română, te prezinți, îți prezinți cel mai relevant proiect în 20 de minute folosind metoda STAR și răspunzi la 2–3 întrebări tehnice.",
       "s4Title": "Folosește-ți linkul",
       "s4Text": "Trimite Pitch Pass-ul oricărui recruiter. Noi te propunem pentru proiecte potrivite la partenerii noștri."
@@ -884,13 +890,13 @@
     "example": {
       "title": "Vezi un Pitch Pass",
       "text": "Un Pitch Pass real, publicat cu fața și numele candidatului ascunse.",
-      "videoTitle": "Un exemplu de Pitch Pass",
-      "play": "Pornește exemplul de Pitch Pass"
+      "videoTitle": "Un exemplu de Pitch Pass"
     },
     "cost": {
       "title": "Ce te costă",
       "c1": "Aproximativ 1 oră și 45 de minute din timpul tău: o oră de pregătire și 45 de minute de înregistrare.",
-      "c2": "Acordul tău de a fi înregistrat și pentru folosirea înregistrării, așa cum e descrisă mai jos."
+      "c2": "Acordul tău de a fi înregistrat și pentru folosirea înregistrării, așa cum e descrisă mai jos.",
+      "c3": "0 €. Pitch Pass este gratuit."
     },
     "data": {
       "title": "Datele tale, alegerea ta",
@@ -927,12 +933,13 @@
     },
     "book": {
       "title": "Programează-ți Pitch Pass-ul",
-      "text": "Alege un interval de 45 de minute care ți se potrivește. Primești o invitație în calendar, iar înainte de întâlnire îți trimitem pagina de pregătire.",
+      "text": "Alege un interval de 45 de minute și completează numele și emailul. Primești invitația în calendar, iar înainte de întâlnire, pagina de pregătire.",
       "showTimes": "Arată intervalele disponibile",
       "frameTitle": "Calendarul de programare Pitch Pass",
       "fallbackLead": "Nu se încarcă calendarul?",
       "fallbackLink": "Deschide pagina de programare",
-      "questionsLead": "Ai întrebări înainte? Scrie-ne la"
+      "questionsLead": "Ai întrebări înainte? Scrie-ne la",
+      "loading": "Se încarcă calendarul…"
     },
     "interviewer": {
       "title": "Cine îți ia interviul",
@@ -945,8 +952,7 @@
     "intro": {
       "title": "Pitch Pass în 3 minute",
       "text": "Din cauza unei singure întrebări, Alex Rusu a pierdut un proiect de peste 8.200 € pe lună: „Tell me about yourself”. De aceea am creat Pitch Pass. Video în engleză.",
-      "videoTitle": "Alex Rusu explică Pitch Pass",
-      "play": "Urmărește videoul"
+      "videoTitle": "Alex Rusu explică Pitch Pass"
     }
   }
 }

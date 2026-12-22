@@ -1,9 +1,10 @@
 @let privacyEmailLink = '<a class="font-semibold text-primary underline underline-offset-2" href="mailto:' + config.PRIVACY_EMAIL + '">' + config.PRIVACY_EMAIL + '</a>';
 
+<!-- Every button opens the calendar; its text fits the place (`cta.<section>`). -->
 <ng-template #bookButton let-section="section">
   <button type="button" (click)="goToBook(section)"
     class="inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 sm:w-auto">
-    {{ 'pitchPassLanding.bookCta' | transloco }}
+    {{ 'pitchPassLanding.cta.' + section | transloco }}
   </button>
 </ng-template>
 
@@ -11,14 +12,15 @@
      4xl for videos, full for cards and the calendar. Lists stay left-aligned. Phones: all left. -->
 
 <!-- 1. Hero -->
-<section class="mx-auto max-w-3xl space-y-6 pt-6 sm:pt-12 md:text-center" appTrackSectionView="hero">
+<!-- Tight on phones: the button must fit above the cookie banner of a first visit. -->
+<section class="mx-auto max-w-3xl space-y-4 pt-2 sm:space-y-6 sm:pt-12 md:text-center" appTrackSectionView="hero">
   <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
     {{ 'pitchPassLanding.hero.eyebrow' | transloco }}
   </p>
   <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl md:text-balance">
     {{ 'pitchPassLanding.hero.title' | transloco }}
   </h1>
-  <p class="text-base leading-8 text-slate-600 sm:text-lg md:text-balance">
+  <p class="text-base leading-7 text-slate-600 sm:text-lg md:text-balance">
     {{ 'pitchPassLanding.hero.text' | transloco }}
   </p>
   <div id="hero-cta">
@@ -49,6 +51,10 @@
       allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
+  <div class="mt-6 md:mt-8">
+    <ng-container *ngTemplateOutlet="bookButton; context: { section: 'intro_video' }" />
+    <p class="mt-3 text-sm text-slate-500 max-sm:text-center">{{ 'pitchPassLanding.stickyFacts' | transloco }}</p>
+  </div>
 </section>
 }
 
@@ -60,27 +66,7 @@
   <p class="text-base leading-8 text-slate-600 sm:text-lg md:mx-auto md:max-w-2xl md:text-balance">{{ 'pitchPassLanding.problem.text' | transloco }}</p>
 </section>
 
-<!-- 3. How it works -->
-<section class="mt-16 space-y-8 sm:mt-24" appTrackSectionView="how_it_works">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
-    {{ 'pitchPassLanding.how.title' | transloco }}
-  </h2>
-  <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    @for (n of steps; track n) {
-    <li class="rounded-2xl bg-white p-6 shadow-sm shadow-slate-200/70">
-      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white"
-        aria-hidden="true">{{ n }}</span>
-      <h3 class="mt-4 text-lg font-semibold text-slate-950">{{ 'pitchPassLanding.how.s' + n + 'Title' | transloco }}</h3>
-      <p class="mt-2 text-sm leading-7 text-slate-600">{{ 'pitchPassLanding.how.s' + n + 'Text' | transloco }}</p>
-    </li>
-    }
-  </ol>
-  <div class="md:text-center">
-    <ng-container *ngTemplateOutlet="bookButton; context: { section: 'how_it_works' }" />
-  </div>
-</section>
-
-<!-- 4. What you get -->
+<!-- 3. What you get -->
 <section class="mt-16 space-y-6 sm:mt-24" appTrackSectionView="benefits">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.benefits.title' | transloco }}
@@ -98,7 +84,7 @@
   </ul>
 </section>
 
-<!-- 5. See a Pitch Pass (only when EXAMPLE_VIDEO_URL is set) -->
+<!-- 4. See a Pitch Pass (only when EXAMPLE_VIDEO_URL is set) -->
 @if (exampleSrc) {
 <section class="mx-auto mt-16 max-w-4xl sm:mt-24 md:text-center" appTrackSectionView="featured_video">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -114,7 +100,50 @@
 </section>
 }
 
-<!-- 6. What it costs you -->
+<!-- 5. How it works -->
+<section class="mt-16 space-y-8 sm:mt-24" appTrackSectionView="how_it_works">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
+    {{ 'pitchPassLanding.how.title' | transloco }}
+  </h2>
+  <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    @for (n of steps; track n) {
+    <li class="rounded-2xl bg-white p-6 shadow-sm shadow-slate-200/70">
+      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white"
+        aria-hidden="true">{{ n }}</span>
+      <h3 class="mt-4 text-balance text-lg font-semibold text-slate-950">{{ 'pitchPassLanding.how.s' + n + 'Title' | transloco }}</h3>
+      <p class="mt-2 text-sm leading-7 text-slate-600">{{ 'pitchPassLanding.how.s' + n + 'Text' | transloco }}</p>
+    </li>
+    }
+  </ol>
+  <div class="md:text-center">
+    <ng-container *ngTemplateOutlet="bookButton; context: { section: 'how_it_works' }" />
+    <p class="mt-3 text-sm text-slate-500 max-sm:text-center">{{ 'pitchPassLanding.stickyFacts' | transloco }}</p>
+  </div>
+</section>
+
+<!-- 6. Who records it -->
+<section class="mx-auto mt-16 max-w-3xl sm:mt-24" appTrackSectionView="interviewer">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
+    {{ 'pitchPassLanding.interviewer.title' | transloco }}
+  </h2>
+  <div class="mt-6 flex gap-5 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70 sm:items-center sm:p-6 md:justify-center">
+    <img src="/alex-rusu-pitch-pass.jpg" width="96" height="96" loading="lazy"
+      [alt]="'pitchPassLanding.interviewer.photoAlt' | transloco"
+      class="h-20 w-20 flex-none rounded-full object-cover sm:h-24 sm:w-24" />
+    <div class="min-w-0 md:max-w-md">
+      <p class="text-lg font-semibold text-slate-950">{{ 'pitchPassLanding.interviewer.name' | transloco }}</p>
+      <p class="text-sm text-slate-600">{{ 'pitchPassLanding.interviewer.role' | transloco }}</p>
+      <p class="mt-2 text-sm leading-6 text-slate-600">{{ 'dashboard.founder.bio' | transloco }}</p>
+      <a [href]="config.INTERVIEWER_LINKEDIN_URL" target="_blank" rel="noopener" (click)="track('interviewer', 'linkedin')"
+        class="mt-2 inline-flex text-sm font-semibold text-primary underline underline-offset-2 hover:text-slate-950">
+        {{ 'pitchPassLanding.interviewer.linkedin' | transloco }}
+        <span class="sr-only">{{ 'pitchPassLanding.newTab' | transloco }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. What it costs you -->
 <section class="mx-auto mt-16 max-w-3xl space-y-6 sm:mt-24 md:rounded-3xl md:bg-white md:p-10 md:shadow-sm md:shadow-slate-200/70"
   appTrackSectionView="cost">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
@@ -130,7 +159,7 @@
   </ul>
 </section>
 
-<!-- 7. Your data, your choice -->
+<!-- 8. Your data, your choice -->
 <section class="mx-auto mt-16 max-w-3xl space-y-6 rounded-3xl bg-white p-6 shadow-sm shadow-slate-200/70 sm:mt-24 sm:p-10"
   appTrackSectionView="consent">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
@@ -151,28 +180,7 @@
   </a>
 </section>
 
-<!-- Who records it -->
-<section class="mx-auto mt-16 max-w-3xl sm:mt-24" appTrackSectionView="interviewer">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
-    {{ 'pitchPassLanding.interviewer.title' | transloco }}
-  </h2>
-  <div class="mt-6 flex items-center gap-5 rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/70 sm:p-6 md:justify-center">
-    <img src="/alex-rusu-pitch-pass.jpg" width="96" height="96" loading="lazy"
-      [alt]="'pitchPassLanding.interviewer.photoAlt' | transloco"
-      class="h-20 w-20 flex-none rounded-full object-cover sm:h-24 sm:w-24" />
-    <div class="min-w-0">
-      <p class="text-lg font-semibold text-slate-950">{{ 'pitchPassLanding.interviewer.name' | transloco }}</p>
-      <p class="text-sm text-slate-600">{{ 'pitchPassLanding.interviewer.role' | transloco }}</p>
-      <a [href]="config.INTERVIEWER_LINKEDIN_URL" target="_blank" rel="noopener" (click)="track('interviewer', 'linkedin')"
-        class="mt-2 inline-flex text-sm font-semibold text-primary underline underline-offset-2 hover:text-slate-950">
-        {{ 'pitchPassLanding.interviewer.linkedin' | transloco }}
-        <span class="sr-only">{{ 'pitchPassLanding.newTab' | transloco }}</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- 8. FAQ -->
+<!-- 9. FAQ -->
 <section class="mx-auto mt-16 max-w-3xl space-y-6 sm:mt-24" appTrackSectionView="faq">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl md:text-center">
     {{ 'pitchPassLanding.faq.title' | transloco }}
@@ -196,8 +204,8 @@
   </div>
 </section>
 
-<!-- 9. Book -->
-<section id="book" class="mb-8 mt-16 scroll-mt-24 space-y-6 sm:mt-24 md:text-center" appTrackSectionView="booking">
+<!-- 10. Book -->
+<section id="book" class="mb-8 mt-16 scroll-mt-6 space-y-6 sm:mt-24 md:text-center" appTrackSectionView="booking">
   <div class="mx-auto max-w-3xl space-y-4">
     <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
       {{ 'pitchPassLanding.book.title' | transloco }}
@@ -205,10 +213,18 @@
     <p class="text-base leading-8 text-slate-600 md:text-balance">{{ 'pitchPassLanding.book.text' | transloco }}</p>
   </div>
 
-  @if (calendarShown()) {
-  <div class="overflow-hidden rounded-2xl bg-white shadow-sm shadow-slate-200/70">
-    <iframe id="booking-frame" [src]="bookingSrc" [title]="'pitchPassLanding.book.frameTitle' | transloco"
-      class="block h-[1500px] w-full border-0 sm:h-[1200px] lg:h-[1000px]" tabindex="-1"></iframe>
+  @if (booking.shown()) {
+  <div id="booking-calendar"
+    class="relative scroll-mt-2 overflow-hidden rounded-2xl bg-white shadow-sm shadow-slate-200/70">
+    @if (!calendarLoaded()) {
+    <p class="absolute inset-x-0 top-0 flex items-center justify-center gap-3 p-10 text-base text-slate-600" role="status">
+      <span class="h-5 w-5 flex-none animate-spin rounded-full border-2 border-slate-200 border-t-primary motion-reduce:animate-none"
+        aria-hidden="true"></span>
+      {{ 'pitchPassLanding.book.loading' | transloco }}
+    </p>
+    }
+    <iframe id="booking-frame" [src]="bookingSrc()" [title]="'pitchPassLanding.book.frameTitle' | transloco"
+      (load)="onCalendarLoad($event)" class="relative block h-[1500px] w-full border-0 sm:h-[1200px] lg:h-[1000px]" tabindex="-1"></iframe>
   </div>
   } @else {
   <button type="button" (click)="showCalendar()"
@@ -238,7 +254,7 @@
   <div class="flex items-center gap-3 pr-16">
     <button type="button" (click)="goToBook('sticky_bar')"
       class="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
-      {{ 'pitchPassLanding.bookCta' | transloco }}
+      {{ 'pitchPassLanding.cta.sticky_bar' | transloco }}
     </button>
     <span class="hidden text-xs font-semibold text-slate-600 sm:inline">{{ 'pitchPassLanding.stickyFacts' | transloco }}</span>
   </div>

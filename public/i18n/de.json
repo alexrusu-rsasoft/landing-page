@@ -847,12 +847,18 @@
     }
   },
   "pitchPassLanding": {
-    "bookCta": "Pitch Pass buchen",
+    "cta": {
+      "navbar": "Termin buchen",
+      "hero": "Kostenlosen Pitch Pass buchen",
+      "intro_video": "Ich möchte meinen Pitch Pass",
+      "how_it_works": "Mit Schritt 1 starten",
+      "sticky_bar": "Freie Termine ansehen"
+    },
     "newTab": "(öffnet in einem neuen Tab)",
     "hero": {
       "eyebrow": "Pitch Pass von RSA SOFT",
       "title": "Stellen Sie sich einmal vor. Und senden Sie es jedem Recruiter.",
-      "text": "Pitch Pass ist ein 45-minütiges aufgezeichnetes Interview für IT-Fachkräfte. Sie pitchen Ihr bestes Projekt, beantworten ein paar technische Fragen und erhalten einen Link, den Sie jedem Recruiter senden können. Außerdem schlagen wir Sie direkt für passende Projekte bei unseren Partnern vor.",
+      "text": "Ein aufgezeichnetes 45-Minuten-Interview für IT-Fachkräfte. Ihren Link senden Sie jedem Recruiter, und wir schlagen Sie unseren Partnern direkt für passende Projekte vor.",
       "factsLabel": "Auf einen Blick",
       "fact1": "45 Minuten",
       "fact2": "Englisch, Deutsch oder Rumänisch",
@@ -884,13 +890,13 @@
     "example": {
       "title": "Einen Pitch Pass ansehen",
       "text": "Ein echter Pitch Pass, veröffentlicht mit verborgenem Gesicht und Namen.",
-      "videoTitle": "Ein Beispiel-Pitch Pass",
-      "play": "Beispiel-Pitch Pass abspielen"
+      "videoTitle": "Ein Beispiel-Pitch Pass"
     },
     "cost": {
       "title": "Was es Sie kostet",
       "c1": "Etwa 1 Stunde 45 Minuten Ihrer Zeit: 1 Stunde Vorbereitung und 45 Minuten Aufnahme.",
-      "c2": "Ihre Einwilligung zur Aufnahme und zur unten beschriebenen Nutzung der Aufnahme."
+      "c2": "Ihre Einwilligung zur Aufnahme und zur unten beschriebenen Nutzung der Aufnahme.",
+      "c3": "0 €. Pitch Pass ist kostenlos."
     },
     "data": {
       "title": "Ihre Daten, Ihre Entscheidung",
@@ -927,12 +933,13 @@
     },
     "book": {
       "title": "Pitch Pass buchen",
-      "text": "Wählen Sie einen 45-minütigen Termin, der Ihnen passt. Sie erhalten eine Kalendereinladung, und vor dem Termin senden wir Ihnen die Vorbereitungsseite.",
+      "text": "Wählen Sie einen 45-minütigen Termin und geben Sie Name und E-Mail an. Sie erhalten eine Kalendereinladung und vor dem Termin die Vorbereitungsseite.",
       "showTimes": "Verfügbare Termine anzeigen",
       "frameTitle": "Pitch Pass Buchungskalender",
       "fallbackLead": "Kalender lädt nicht?",
       "fallbackLink": "Buchungsseite öffnen",
-      "questionsLead": "Vorher Fragen? Schreiben Sie an"
+      "questionsLead": "Vorher Fragen? Schreiben Sie an",
+      "loading": "Kalender wird geladen…"
     },
     "interviewer": {
       "title": "Ihr Interviewer",
@@ -945,8 +952,7 @@
     "intro": {
       "title": "Pitch Pass in 3 Minuten",
       "text": "Eine einzige Frage hat Alex Rusu ein Projekt im Wert von über 8.200 € im Monat gekostet: „Tell me about yourself.“ Deshalb haben wir Pitch Pass entwickelt. Video auf Englisch.",
-      "videoTitle": "Alex Rusu erklärt Pitch Pass",
-      "play": "Video ansehen"
+      "videoTitle": "Alex Rusu erklärt Pitch Pass"
     }
   }
 }

@@ -16,6 +16,7 @@ import { filter } from 'rxjs';
 import { AnalyticsCta, AnalyticsService } from '../analytics.service';
 import { CookieConsentService } from '../cookie-consent/cookie-consent.service';
 import { CareersApplyModal } from '../../features/careers/careers-apply-modal.service';
+import { PitchPassBooking } from '../../features/pitch-pass/landing/pitch-pass-booking.service';
 
 const NAV_SECTION_IDS = ['services', 'projects', 'process', 'pricing'];
 
@@ -33,6 +34,7 @@ export class Layout {
   readonly #hostElement = inject(ElementRef<HTMLElement>);
   readonly #platformId = inject(PLATFORM_ID);
   readonly #careersApplyModal = inject(CareersApplyModal);
+  readonly #pitchPassBooking = inject(PitchPassBooking);
   protected readonly cookieConsent = inject(CookieConsentService);
 
   protected readonly isContactPage = isActive('/contact', this.#router, {
@@ -85,12 +87,10 @@ export class Layout {
     this.#analytics.trackClick('navbar', cta, menu);
   }
 
-  /** On /pitch-pass the navbar CTA books a Pitch Pass: scrolls to the calendar section. */
+  /** On /pitch-pass the navbar CTA books a Pitch Pass: opens the calendar on that page. */
   protected goToPitchPassBooking(menu: 'desktop' | 'mobile'): void {
     this.trackNavClick('book', menu);
-    this.#hostElement.nativeElement.ownerDocument
-      .getElementById('book')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.#pitchPassBooking.open();
   }
 
   protected openCareersApply(menu: 'desktop' | 'mobile'): void {
