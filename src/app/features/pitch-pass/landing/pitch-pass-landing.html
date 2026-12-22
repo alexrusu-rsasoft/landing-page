@@ -30,6 +30,34 @@
   </ul>
 </section>
 
+<!-- Alex explains the Pitch Pass. Loads from YouTube only after a click; the poster is ours. -->
+@if (introSrc) {
+<section class="mt-16 max-w-3xl space-y-4 sm:mt-24" appTrackSectionView="intro_video">
+  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+    {{ 'pitchPassLanding.intro.title' | transloco }}
+  </h2>
+  <p class="text-base leading-8 text-slate-600 sm:text-lg">{{ 'pitchPassLanding.intro.text' | transloco }}</p>
+  <div class="relative aspect-video overflow-hidden rounded-2xl bg-slate-950">
+    @if (introLoaded()) {
+    <iframe id="intro-frame" class="absolute inset-0 h-full w-full" [src]="introSrc"
+      [title]="'pitchPassLanding.intro.videoTitle' | transloco"
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    } @else {
+    <button type="button" (click)="playIntro()" [attr.aria-label]="'pitchPassLanding.intro.play' | transloco"
+      class="group absolute inset-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white/70">
+      <img src="/pitch-pass-intro.jpg" width="1280" height="720" alt="" loading="lazy" class="h-full w-full object-cover" />
+      <span class="absolute bottom-4 right-4 flex h-14 w-14 items-center justify-center rounded-full bg-white text-primary shadow-xl transition group-hover:scale-110 sm:bottom-6 sm:right-6 sm:h-20 sm:w-20">
+        <svg viewBox="0 0 24 24" class="ml-1 h-6 w-6 sm:h-8 sm:w-8" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+        </svg>
+      </span>
+    </button>
+    }
+  </div>
+</section>
+}
+
 <!-- 2. The problem -->
 <section class="mt-16 max-w-3xl space-y-4 sm:mt-24" appTrackSectionView="problem">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">

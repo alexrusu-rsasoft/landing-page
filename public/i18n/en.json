@@ -941,6 +941,12 @@
       "photoAlt": "Alex Rusu, CEO of RSA SOFT",
       "linkedin": "LinkedIn profile"
     },
-    "stickyFacts": "45 min · Free"
+    "stickyFacts": "45 min · Free",
+    "intro": {
+      "title": "Pitch Pass in 3 minutes",
+      "text": "One question cost Alex Rusu a project worth more than €8,200 a month: \"Tell me about yourself.\" That's why we built Pitch Pass.",
+      "videoTitle": "Alex Rusu explains Pitch Pass",
+      "play": "Play video: Alex Rusu explains Pitch Pass"
+    }
   }
 }

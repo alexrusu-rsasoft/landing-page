@@ -941,6 +941,12 @@
       "photoAlt": "Alex Rusu, CEO RSA SOFT",
       "linkedin": "Profilul de LinkedIn"
     },
-    "stickyFacts": "45 min · Gratuit"
+    "stickyFacts": "45 min · Gratuit",
+    "intro": {
+      "title": "Pitch Pass în 3 minute",
+      "text": "Din cauza unei singure întrebări, Alex Rusu a pierdut un proiect de peste 8.200 € pe lună: „Tell me about yourself”. De aceea am creat Pitch Pass. Video în engleză.",
+      "videoTitle": "Alex Rusu explică Pitch Pass",
+      "play": "Pornește videoul: Alex Rusu explică Pitch Pass"
+    }
   }
 }

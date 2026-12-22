@@ -8,7 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { DomSanitizer, Meta } from '@angular/platform-browser';
+import { DomSanitizer, Meta, type SafeResourceUrl } from '@angular/platform-browser';
 import { NgTemplateOutlet } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AnalyticsService } from '../../../core/analytics.service';
@@ -25,6 +25,8 @@ export const PITCH_PASS_CONFIG = {
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1oNiQhHC7KJpRnRhmru-37TUJb5Ft28IJWlqg2p8tptB6dcKVmBWVB5kJVDj7DCyn3cmDBixWK?gv=true',
   /** Public booking page, opened in a new tab by the fallback link under the calendar. */
   BOOKING_LINK: 'https://calendar.app.google/TNXqBry3hSjv2y15A',
+  /** YouTube or Vimeo link to Alex's explainer, under the hero. Empty hides it. Its poster is public/pitch-pass-intro.jpg. */
+  INTRO_VIDEO_URL: 'https://youtu.be/0aQjHi6rfjA',
   /** YouTube or Vimeo link to an anonymized example. Empty hides the "See a Pitch Pass" section. */
   EXAMPLE_VIDEO_URL: '',
   /** Absolute URL of the share image (1200×630). Empty uses the site's default og-image.png. */
@@ -49,7 +51,7 @@ const DESCRIPTION =
  * Turns a YouTube or Vimeo link into a no-tracking player URL (youtube-nocookie.com,
  * or Vimeo with dnt=1). Returns null for an empty or unrecognised link.
  */
-export function exampleEmbedUrl(link: string): string | null {
+export function videoEmbedUrl(link: string): string | null {
   let url: URL;
   try {
     url = new URL(link.trim());
@@ -94,10 +96,10 @@ export class PitchPassLanding {
   protected readonly config = PITCH_PASS_CONFIG;
   readonly #sanitizer = inject(DomSanitizer);
   /** Privacy-friendly player URL for EXAMPLE_VIDEO_URL, or null to hide the section. */
-  protected readonly exampleSrc = (() => {
-    const src = exampleEmbedUrl(PITCH_PASS_CONFIG.EXAMPLE_VIDEO_URL);
-    return src ? this.#sanitizer.bypassSecurityTrustResourceUrl(src) : null;
-  })();
+  protected readonly exampleSrc = this.#videoSrc(PITCH_PASS_CONFIG.EXAMPLE_VIDEO_URL);
+  /** Same for INTRO_VIDEO_URL. */
+  protected readonly introSrc = this.#videoSrc(PITCH_PASS_CONFIG.INTRO_VIDEO_URL);
+  protected readonly introLoaded = signal(false);
   protected readonly exampleLoaded = signal(false);
   protected readonly bookingSrc = this.#sanitizer.bypassSecurityTrustResourceUrl(
     PITCH_PASS_CONFIG.BOOKING_EMBED_URL,
@@ -164,13 +166,26 @@ export class PitchPassLanding {
     });
   }
 
+  protected playIntro(): void {
+    this.track('intro_video', 'video');
+    this.introLoaded.set(true);
+    afterNextRender(() => this.#document.getElementById('intro-frame')?.focus(), {
+      injector: this.#injector,
+    });
+  }
+
+  #videoSrc(link: string): SafeResourceUrl | null {
+    const src = videoEmbedUrl(link);
+    return src ? this.#sanitizer.bypassSecurityTrustResourceUrl(src) : null;
+  }
+
   protected playExample(): void {
     this.track('featured_video', 'video');
     this.exampleLoaded.set(true);
   }
 
   protected track(
-    section: 'booking' | 'consent' | 'featured_video' | 'interviewer',
+    section: 'booking' | 'consent' | 'featured_video' | 'intro_video' | 'interviewer',
     cta: 'booking_link' | 'email' | 'privacy_notice' | 'video' | 'linkedin',
   ): void {
     this.#analytics.trackClick(section, cta);

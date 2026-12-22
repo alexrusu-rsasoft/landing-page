@@ -80,6 +80,7 @@ export type AnalyticsSection =
   | 'benefits'
   | 'cost'
   | 'interviewer'
+  | 'intro_video' // Alex's explainer on /pitch-pass
   | 'sticky_bar' // mobile booking bar on /pitch-pass
   | 'consent'
   | 'footer';
