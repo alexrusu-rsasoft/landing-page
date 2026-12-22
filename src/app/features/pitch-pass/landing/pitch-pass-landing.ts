@@ -27,6 +27,8 @@ export const PITCH_PASS_CONFIG = {
   BOOKING_LINK: 'https://calendar.app.google/TNXqBry3hSjv2y15A',
   /** YouTube or Vimeo link to Alex's explainer, under the hero. Empty hides it. Its poster is public/pitch-pass-intro.jpg. */
   INTRO_VIDEO_URL: 'https://youtu.be/0aQjHi6rfjA',
+  /** Shown on its play button. Change it together with INTRO_VIDEO_URL. */
+  INTRO_VIDEO_DURATION: '3:20',
   /** YouTube or Vimeo link to an anonymized example. Empty hides the "See a Pitch Pass" section. */
   EXAMPLE_VIDEO_URL: '',
   /** Absolute URL of the share image (1200×630). Empty uses the site's default og-image.png. */
