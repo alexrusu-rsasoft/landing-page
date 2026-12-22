@@ -25,10 +25,8 @@ export const PITCH_PASS_CONFIG = {
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1oNiQhHC7KJpRnRhmru-37TUJb5Ft28IJWlqg2p8tptB6dcKVmBWVB5kJVDj7DCyn3cmDBixWK?gv=true',
   /** Public booking page, opened in a new tab by the fallback link under the calendar. */
   BOOKING_LINK: 'https://calendar.app.google/TNXqBry3hSjv2y15A',
-  /** YouTube or Vimeo link to Alex's explainer, under the hero. Empty hides it. Its poster is public/pitch-pass-intro.jpg. */
+  /** YouTube or Vimeo link to Alex's explainer, under the hero. Empty hides it. */
   INTRO_VIDEO_URL: 'https://youtu.be/0aQjHi6rfjA',
-  /** Shown on its play button. Change it together with INTRO_VIDEO_URL. */
-  INTRO_VIDEO_DURATION: '3:20',
   /** YouTube or Vimeo link to an anonymized example. Empty hides the "See a Pitch Pass" section. */
   EXAMPLE_VIDEO_URL: '',
   /** Absolute URL of the share image (1200×630). Empty uses the site's default og-image.png. */
@@ -65,13 +63,13 @@ export function videoEmbedUrl(link: string): string | null {
   if (['youtube.com', 'youtu.be', 'youtube-nocookie.com'].includes(host)) {
     const id = host === 'youtu.be' ? parts[0] : (url.searchParams.get('v') ?? parts[1]);
     return id && /^[\w-]{11}$/.test(id)
-      ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
+      ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`
       : null;
   }
   if (host === 'vimeo.com' || host === 'player.vimeo.com') {
     const id = parts.find((p) => /^\d+$/.test(p));
     if (!id) return null;
-    const params = new URLSearchParams({ dnt: '1', autoplay: '1' });
+    const params = new URLSearchParams({ dnt: '1' });
     const hash = url.searchParams.get('h') ?? parts[parts.indexOf(id) + 1];
     if (hash && /^[\da-f]+$/i.test(hash)) params.set('h', hash);
     return `https://player.vimeo.com/video/${id}?${params}`;
@@ -101,8 +99,6 @@ export class PitchPassLanding {
   protected readonly exampleSrc = this.#videoSrc(PITCH_PASS_CONFIG.EXAMPLE_VIDEO_URL);
   /** Same for INTRO_VIDEO_URL. */
   protected readonly introSrc = this.#videoSrc(PITCH_PASS_CONFIG.INTRO_VIDEO_URL);
-  protected readonly introLoaded = signal(false);
-  protected readonly exampleLoaded = signal(false);
   protected readonly bookingSrc = this.#sanitizer.bypassSecurityTrustResourceUrl(
     PITCH_PASS_CONFIG.BOOKING_EMBED_URL,
   );
@@ -128,12 +124,22 @@ export class PitchPassLanding {
         this.#updateStickyBar();
       });
     };
+    // Clicks inside a player don't reach this page, but they move focus into its iframe.
+    const played = new Set<string>();
+    const onBlur = (): void => {
+      const id = this.#document.activeElement?.id;
+      if ((id !== 'intro-frame' && id !== 'example-frame') || played.has(id)) return;
+      played.add(id);
+      this.track(id === 'intro-frame' ? 'intro_video' : 'featured_video', 'video');
+    };
     afterNextRender(() => {
+      window.addEventListener('blur', onBlur);
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     });
     inject(DestroyRef).onDestroy(() => {
       if (typeof window === 'undefined') return;
+      window.removeEventListener('blur', onBlur);
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(frame);
     });
@@ -168,22 +174,9 @@ export class PitchPassLanding {
     });
   }
 
-  protected playIntro(): void {
-    this.track('intro_video', 'video');
-    this.introLoaded.set(true);
-    afterNextRender(() => this.#document.getElementById('intro-frame')?.focus(), {
-      injector: this.#injector,
-    });
-  }
-
   #videoSrc(link: string): SafeResourceUrl | null {
     const src = videoEmbedUrl(link);
     return src ? this.#sanitizer.bypassSecurityTrustResourceUrl(src) : null;
-  }
-
-  protected playExample(): void {
-    this.track('featured_video', 'video');
-    this.exampleLoaded.set(true);
   }
 
   protected track(

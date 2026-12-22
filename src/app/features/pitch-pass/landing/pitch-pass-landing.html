@@ -30,7 +30,8 @@
   </ul>
 </section>
 
-<!-- Alex explains the Pitch Pass. Loads from YouTube only after a click; the poster is ours. -->
+<!-- Alex explains the Pitch Pass. The YouTube player itself, not a click-to-load poster:
+     Safari blocks sound in a player loaded by a click, so a poster made visitors click twice. -->
 @if (introSrc) {
 <section class="mx-auto mt-16 max-w-4xl sm:mt-24 md:text-center" appTrackSectionView="intro_video">
   <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
@@ -40,30 +41,10 @@
     {{ 'pitchPassLanding.intro.text' | transloco }}
   </p>
   <div class="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-slate-950 md:mt-8">
-    @if (introLoaded()) {
-    <iframe id="intro-frame" class="absolute inset-0 h-full w-full" [src]="introSrc"
+    <iframe id="intro-frame" class="absolute inset-0 h-full w-full" [src]="introSrc" loading="lazy"
       [title]="'pitchPassLanding.intro.videoTitle' | transloco"
-      allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen
+      allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    } @else {
-    <button type="button" (click)="playIntro()"
-      class="group absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white/80">
-      <img src="/pitch-pass-intro.jpg" width="1280" height="720" loading="lazy" class="h-full w-full object-cover"
-        [alt]="'pitchPassLanding.intro.videoTitle' | transloco" />
-      <!-- Lines up with the headline on the poster and stays clear of the face. -->
-      <span
-        class="absolute bottom-3.5 left-[7.2%] flex items-center gap-2.5 rounded-full bg-white p-1.5 pr-4 text-sm font-semibold text-slate-950 shadow-xl shadow-black/30 transition duration-300 group-hover:scale-105 group-active:scale-95 motion-reduce:transform-none max-[359px]:bottom-2.5 max-[359px]:p-1 max-[359px]:pr-3 sm:bottom-8 sm:gap-3.5 sm:p-2 sm:pr-6 sm:text-base">
-        <span
-          class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-primary text-white transition group-hover:bg-slate-950 max-[359px]:h-8 max-[359px]:w-8 sm:h-12 sm:w-12">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="currentColor" aria-hidden="true">
-            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
-          </svg>
-        </span>
-        {{ 'pitchPassLanding.intro.play' | transloco }}
-        <span class="font-medium tabular-nums text-slate-600">{{ config.INTRO_VIDEO_DURATION }}</span>
-      </span>
-    </button>
-    }
   </div>
 </section>
 }
@@ -120,21 +101,10 @@
   </h2>
   <p class="mt-4 text-base leading-8 text-slate-600">{{ 'pitchPassLanding.example.text' | transloco }}</p>
   <div class="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-slate-950 md:mt-8">
-    @if (exampleLoaded()) {
-    <iframe class="absolute inset-0 h-full w-full" [src]="exampleSrc" [title]="'pitchPassLanding.example.videoTitle' | transloco"
-      allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen
+    <iframe id="example-frame" class="absolute inset-0 h-full w-full" [src]="exampleSrc" loading="lazy"
+      [title]="'pitchPassLanding.example.videoTitle' | transloco"
+      allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    } @else {
-    <button type="button" (click)="playExample()"
-      class="group absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white/70">
-      <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-xl transition group-hover:scale-110">
-        <svg viewBox="0 0 24 24" class="h-9 w-9" fill="currentColor" aria-hidden="true">
-          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
-        </svg>
-      </span>
-      <span class="text-base font-semibold">{{ 'pitchPassLanding.example.play' | transloco }}</span>
-    </button>
-    }
   </div>
 </section>
 }
