@@ -154,7 +154,7 @@ Removed on 2026-12-09 with the old sections: `call_confirmed_research_linkedin_c
 | Event | When |
 | --- | --- |
 | `pitch_pass_<section>_view` | A section scrolled into view: `hero`, `intro_video`, `problem`, `how_it_works`, `benefits`, `featured_video` (only when an example video is set), `cost`, `consent`, `interviewer`, `faq`, `booking` |
-| `pitch_pass_hero_book_click`, `pitch_pass_intro_video_book_click`, `pitch_pass_how_it_works_book_click` | Booking button in the hero, after the video and after the steps (loads the calendar and scrolls to it) |
+| `pitch_pass_hero_book_click`, `pitch_pass_intro_video_book_click`, `pitch_pass_how_it_works_book_click` | Booking button in the hero, after the video (from 768 px up; on phones the hero button follows the video) and after the steps (loads the calendar and scrolls to it) |
 | `pitch_pass_navbar_book_click` | Navbar "Book a slot" (loads the calendar and scrolls to it). `event_label`: `desktop` / `mobile` |
 | `pitch_pass_sticky_bar_book_click` | Mobile booking bar (below 1280 px, between the hero and the calendar) |
 | `pitch_pass_interviewer_linkedin_click` | "Your interviewer": LinkedIn profile |

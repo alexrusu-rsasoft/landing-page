@@ -11,52 +11,59 @@
 <!-- From md up every section shares one centered axis, in three widths: 3xl for text and boxes,
      4xl for videos, full for cards and the calendar. Lists stay left-aligned. Phones: all left. -->
 
-<!-- 1. Hero -->
-<!-- Tight on phones: the button must fit above the cookie banner of a first visit. -->
-<section class="mx-auto max-w-3xl space-y-4 pt-2 sm:space-y-6 sm:pt-12 md:text-center" appTrackSectionView="hero">
-  <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
-    {{ 'pitchPassLanding.hero.eyebrow' | transloco }}
-  </p>
-  <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl md:text-balance">
-    {{ 'pitchPassLanding.hero.title' | transloco }}
-  </h1>
-  <p class="text-base leading-7 text-slate-600 sm:text-lg md:text-balance">
-    {{ 'pitchPassLanding.hero.text' | transloco }}
-  </p>
-  <div id="hero-cta">
-    <ng-container *ngTemplateOutlet="bookButton; context: { section: 'hero' }" />
-  </div>
-  <ul class="flex flex-wrap gap-2 md:justify-center" [attr.aria-label]="'pitchPassLanding.hero.factsLabel' | transloco">
-    @for (n of [1, 2, 3]; track n) {
-    <li class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
-      {{ 'pitchPassLanding.hero.fact' + n | transloco }}
-    </li>
-    }
-  </ul>
-</section>
+<!-- 1. Hero and Alex's explainer. Below md the video sits right under the title, before the button
+     (the order-* classes); from md up it has its own title and button after the hero. -->
+<div class="flex flex-col pt-2 sm:pt-12">
+  <section class="mx-auto w-full max-w-3xl space-y-4 sm:space-y-6 md:text-center" appTrackSectionView="hero">
+    <p class="text-sm font-semibold uppercase tracking-[0.32em] text-primary">
+      {{ 'pitchPassLanding.hero.eyebrow' | transloco }}
+    </p>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl md:text-balance">
+      {{ 'pitchPassLanding.hero.title' | transloco }}
+    </h1>
+    <p class="text-base leading-7 text-slate-600 sm:text-lg md:text-balance">
+      <span class="md:hidden">{{ 'pitchPassLanding.hero.textShort' | transloco }}</span>
+      <span class="hidden md:inline">{{ 'pitchPassLanding.hero.text' | transloco }}</span>
+    </p>
+  </section>
 
-<!-- Alex explains the Pitch Pass. The YouTube player itself, not a click-to-load poster:
-     Safari blocks sound in a player loaded by a click, so a poster made visitors click twice. -->
-@if (introSrc) {
-<section class="mx-auto mt-16 max-w-4xl sm:mt-24 md:text-center" appTrackSectionView="intro_video">
-  <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-    {{ 'pitchPassLanding.intro.title' | transloco }}
-  </h2>
-  <p class="mt-4 text-base leading-8 text-slate-600 sm:text-lg md:mx-auto md:max-w-2xl md:text-balance">
-    {{ 'pitchPassLanding.intro.text' | transloco }}
-  </p>
-  <div class="relative mt-4 aspect-video overflow-hidden rounded-2xl bg-slate-950 md:mt-8">
+  <div class="order-2 mx-auto mt-4 w-full max-w-3xl space-y-4 sm:mt-6 sm:space-y-6 md:order-none md:text-center">
+    <div id="hero-cta">
+      <ng-container *ngTemplateOutlet="bookButton; context: { section: 'hero' }" />
+    </div>
+    <ul class="flex flex-wrap gap-2 md:justify-center" [attr.aria-label]="'pitchPassLanding.hero.factsLabel' | transloco">
+      @for (n of [1, 2, 3]; track n) {
+      <li class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">
+        {{ 'pitchPassLanding.hero.fact' + n | transloco }}
+      </li>
+      }
+    </ul>
+  </div>
+
+  @if (introSrc) {
+  <div class="order-3 mx-auto mt-6 w-full max-w-4xl md:order-none md:mt-24 md:text-center">
+    <h2 class="hidden text-3xl font-semibold tracking-tight text-slate-950 md:block">
+      {{ 'pitchPassLanding.intro.title' | transloco }}
+    </h2>
+    <p class="text-base leading-7 text-slate-600 sm:text-lg md:mx-auto md:mt-4 md:max-w-2xl md:text-balance">
+      {{ 'pitchPassLanding.intro.text' | transloco }}
+    </p>
+  </div>
+  <!-- The YouTube player itself, not a click-to-load poster: Safari blocks sound in a player
+       loaded by a click, so a poster made visitors click twice. -->
+  <div class="relative order-1 mx-auto mt-4 aspect-video w-full max-w-4xl overflow-hidden rounded-2xl bg-slate-950 sm:mt-6 md:order-none md:mt-8"
+    appTrackSectionView="intro_video">
     <iframe id="intro-frame" class="absolute inset-0 h-full w-full" [src]="introSrc" loading="lazy"
       [title]="'pitchPassLanding.intro.videoTitle' | transloco"
       allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <div class="mt-6 md:mt-8">
+  <div class="mt-8 hidden text-center md:block">
     <ng-container *ngTemplateOutlet="bookButton; context: { section: 'intro_video' }" />
-    <p class="mt-3 text-sm text-slate-500 max-sm:text-center">{{ 'pitchPassLanding.stickyFacts' | transloco }}</p>
+    <p class="mt-3 text-sm text-slate-500">{{ 'pitchPassLanding.stickyFacts' | transloco }}</p>
   </div>
-</section>
-}
+  }
+</div>
 
 <!-- 2. The problem -->
 <section class="mx-auto mt-16 max-w-3xl space-y-4 sm:mt-24 md:text-center" appTrackSectionView="problem">
