@@ -5,9 +5,10 @@
   </a>
   <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-      <a [routerLink]="['/']" fragment="top" class="flex items-center gap-3 text-slate-950" (click)="closeMobileMenu()">
+      <a [routerLink]="['/']" fragment="top" class="flex items-center gap-3 text-slate-950"
+        [class.min-w-0]="isPitchPassPage()" (click)="closeMobileMenu()">
         <img src="/RSA - Logo + Text  Horizzontal - Default.png" [attr.alt]="'nav.logoAlt' | transloco"
-          class="h-10 w-auto object-contain" width="180" height="40" decoding="async" />
+          class="h-10 w-auto object-contain" [class.min-w-0]="isPitchPassPage()" [class.object-left]="isPitchPassPage()" width="180" height="40" decoding="async" />
       </a>
 
       <nav [attr.aria-label]="'nav.primaryNav' | transloco"
@@ -24,7 +25,8 @@
           (click)="trackNavClick('careers', 'desktop')">{{ 'nav.careers' | transloco }}</a>
       </nav>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-4" [class.shrink-0]="isPitchPassPage()" [class.max-xl:gap-2]="isPitchPassPage()"
+        [class.pl-3]="isPitchPassPage()">
         @if (isCareersPage()) {
         <button type="button"
           class="hidden rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:inline-flex"
@@ -32,6 +34,12 @@
           {{ 'careers.finalCta.cta' | transloco }}
         </button>
         } @else if (isPitchPassPage()) {
+        <!-- Below xl the button stays next to the menu; on phones the logo shrinks to make room. -->
+        <button type="button"
+          class="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:hidden"
+          (click)="closeMobileMenu(); goToPitchPassBooking('mobile_bar')">
+          {{ 'pitchPassLanding.cta.navbar' | transloco }}
+        </button>
         <button type="button" class="hidden rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:inline-flex" (click)="goToPitchPassBooking('desktop')">
           {{ 'pitchPassLanding.cta.navbar' | transloco }}
         </button>

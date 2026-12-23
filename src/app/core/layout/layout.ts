@@ -83,12 +83,12 @@ export class Layout {
   }
 
   /** Navbar clicks report as `<page>_navbar_<cta>_click`, labelled with which menu was used. */
-  protected trackNavClick(cta: AnalyticsCta, menu: 'desktop' | 'mobile'): void {
+  protected trackNavClick(cta: AnalyticsCta, menu: 'desktop' | 'mobile' | 'mobile_bar'): void {
     this.#analytics.trackClick('navbar', cta, menu);
   }
 
   /** On /pitch-pass the navbar CTA books a Pitch Pass: opens the calendar on that page. */
-  protected goToPitchPassBooking(menu: 'desktop' | 'mobile'): void {
+  protected goToPitchPassBooking(menu: 'desktop' | 'mobile' | 'mobile_bar'): void {
     this.trackNavClick('book', menu);
     this.#pitchPassBooking.open();
   }
