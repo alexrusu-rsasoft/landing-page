@@ -254,16 +254,3 @@
       class="font-semibold text-primary underline underline-offset-2 hover:text-slate-950">{{ config.CONTACT_EMAIL }}</a>.
   </p>
 </section>
-
-<!-- Mobile booking bar (the navbar CTA only shows from xl up). Hidden while the cookie banner is open. -->
-@if (stickyBarVisible() && !cookieConsent.bannerVisible()) {
-<div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur xl:hidden">
-  <div class="flex items-center gap-3 pr-16">
-    <button type="button" (click)="goToBook('sticky_bar')"
-      class="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
-      {{ 'pitchPassLanding.cta.sticky_bar' | transloco }}
-    </button>
-    <span class="hidden text-xs font-semibold text-slate-600 sm:inline">{{ 'pitchPassLanding.stickyFacts' | transloco }}</span>
-  </div>
-</div>
-}

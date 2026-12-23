@@ -9,7 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { isActive, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { filter } from 'rxjs';
@@ -22,7 +22,7 @@ const NAV_SECTION_IDS = ['services', 'projects', 'process', 'pricing'];
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, TranslocoPipe],
+  imports: [NgTemplateOutlet, RouterOutlet, RouterLink, TranslocoPipe],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -88,7 +88,7 @@ export class Layout {
   }
 
   /** On /pitch-pass the navbar CTA books a Pitch Pass: opens the calendar on that page. */
-  protected goToPitchPassBooking(menu: 'desktop' | 'mobile' | 'mobile_bar'): void {
+  protected goToPitchPassBooking(menu: 'desktop' | 'mobile_bar'): void {
     this.trackNavClick('book', menu);
     this.#pitchPassBooking.open();
   }

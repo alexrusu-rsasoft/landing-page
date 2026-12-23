@@ -13,7 +13,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AnalyticsService } from '../../../core/analytics.service';
-import { CookieConsentService } from '../../../core/cookie-consent/cookie-consent.service';
 import { PitchPassBooking } from './pitch-pass-booking.service';
 import { TrackSectionViewDirective } from '../../../shared/analytics/track-section-view.directive';
 
@@ -113,9 +112,6 @@ export class PitchPassLanding {
   protected readonly booking = inject(PitchPassBooking);
   /** Hides the loading message behind the calendar. */
   protected readonly calendarLoaded = signal(false);
-  protected readonly cookieConsent = inject(CookieConsentService);
-  /** Mobile booking bar: shown once the hero is scrolled past, hidden while #book is on screen. */
-  protected readonly stickyBarVisible = signal(false);
 
   protected readonly steps = [1, 2, 3, 4];
   protected readonly benefits = [1, 2, 3, 4, 5];
@@ -127,14 +123,6 @@ export class PitchPassLanding {
 
   constructor() {
     this.#applyMeta();
-    let frame = 0;
-    const onScroll = (): void => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        this.#updateStickyBar();
-      });
-    };
     // Clicks inside a player don't reach this page, but they move focus into its iframe.
     const played = new Set<string>();
     const onBlur = (): void => {
@@ -145,30 +133,16 @@ export class PitchPassLanding {
     };
     afterNextRender(() => {
       window.addEventListener('blur', onBlur);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
     });
     inject(DestroyRef).onDestroy(() => {
       this.booking.reset();
       if (typeof window === 'undefined') return;
       window.removeEventListener('blur', onBlur);
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
     });
   }
 
-  /** Measured on scroll, not with an IntersectionObserver: hydration swaps the DOM once (see call-confirmed). */
-  #updateStickyBar(): void {
-    const hero = this.#document.getElementById('hero-cta');
-    const book = this.#document.getElementById('book');
-    if (!hero || !book) return;
-    const pastHero = hero.getBoundingClientRect().bottom < 0;
-    const bookInView = book.getBoundingClientRect().top < window.innerHeight;
-    this.stickyBarVisible.set(pastHero && !bookInView);
-  }
-
   /** The visitor has asked to book: that click is also the go-ahead to load Google's calendar. */
-  protected goToBook(section: 'hero' | 'intro_video' | 'how_it_works' | 'sticky_bar'): void {
+  protected goToBook(section: 'hero' | 'intro_video' | 'how_it_works'): void {
     this.#analytics.trackClick(section, 'book');
     this.booking.open();
   }

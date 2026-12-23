@@ -5,11 +5,20 @@
   </a>
   <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-      <a [routerLink]="['/']" fragment="top" class="flex items-center gap-3 text-slate-950"
-        [class.min-w-0]="isPitchPassPage()" (click)="closeMobileMenu()">
+      <ng-template #logo>
         <img src="/RSA - Logo + Text  Horizzontal - Default.png" [attr.alt]="'nav.logoAlt' | transloco"
           class="h-10 w-auto object-contain" [class.min-w-0]="isPitchPassPage()" [class.object-left]="isPitchPassPage()" width="180" height="40" decoding="async" />
+      </ng-template>
+      @if (isPitchPassPage()) {
+      <!-- On this landing page the header keeps visitors on the booking path: no logo link, no menu button. -->
+      <div class="flex min-w-0 items-center">
+        <ng-container [ngTemplateOutlet]="logo" />
+      </div>
+      } @else {
+      <a [routerLink]="['/']" fragment="top" class="flex items-center gap-3 text-slate-950" (click)="closeMobileMenu()">
+        <ng-container [ngTemplateOutlet]="logo" />
       </a>
+      }
 
       <nav [attr.aria-label]="'nav.primaryNav' | transloco"
         class="hidden items-center gap-6 text-sm font-medium text-slate-700 xl:flex">
@@ -25,7 +34,7 @@
           (click)="trackNavClick('careers', 'desktop')">{{ 'nav.careers' | transloco }}</a>
       </nav>
 
-      <div class="flex items-center gap-4" [class.shrink-0]="isPitchPassPage()" [class.max-xl:gap-2]="isPitchPassPage()"
+      <div class="flex items-center gap-4" [class.shrink-0]="isPitchPassPage()"
         [class.pl-3]="isPitchPassPage()">
         @if (isCareersPage()) {
         <button type="button"
@@ -34,10 +43,10 @@
           {{ 'careers.finalCta.cta' | transloco }}
         </button>
         } @else if (isPitchPassPage()) {
-        <!-- Below xl the button stays next to the menu; on phones the logo shrinks to make room. -->
+        <!-- Below xl: always in view. On narrow phones the logo shrinks to make room. -->
         <button type="button"
           class="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:hidden"
-          (click)="closeMobileMenu(); goToPitchPassBooking('mobile_bar')">
+          (click)="goToPitchPassBooking('mobile_bar')">
           {{ 'pitchPassLanding.cta.navbar' | transloco }}
         </button>
         <button type="button" class="hidden rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950 xl:inline-flex" (click)="goToPitchPassBooking('desktop')">
@@ -50,6 +59,7 @@
           {{ 'common.freeCallCta' | transloco }}
         </a>
         }
+        @if (!isPitchPassPage()) {
         <button type="button" id="nav-toggle" #mobileMenuToggle
           class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm transition xl:hidden"
           [attr.aria-label]="(mobileMenuOpen() ? 'nav.closeMenu' : 'nav.openMenu') | transloco"
@@ -59,9 +69,11 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
+        }
       </div>
     </div>
 
+    @if (!isPitchPassPage()) {
     <div id="mobile-menu" #mobileMenu class="border-t border-slate-200 bg-white/98 px-6 py-4 xl:hidden"
       [class.hidden]="!mobileMenuOpen()">
       <div class="flex flex-col gap-4 text-sm font-medium text-slate-700">
@@ -82,11 +94,6 @@
           (click)="closeMobileMenu(); openCareersApply('mobile')">
           {{ 'careers.finalCta.cta' | transloco }}
         </button>
-        } @else if (isPitchPassPage()) {
-        <button type="button" class="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950"
-          (click)="closeMobileMenu(); goToPitchPassBooking('mobile')">
-          {{ 'pitchPassLanding.cta.navbar' | transloco }}
-        </button>
         } @else if (!isContactPage()) {
         <a [routerLink]="['/contact']"
           class="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-950"
@@ -96,6 +103,7 @@
         }
       </div>
     </div>
+    }
   </header>
 
   <main id="top" tabindex="-1" class="mx-auto max-w-7xl px-6 py-4 sm:px-8 lg:px-10 lg:py-8 focus:outline-none">
