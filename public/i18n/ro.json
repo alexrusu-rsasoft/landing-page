@@ -861,8 +861,10 @@
       "textShort": "Un interviu înregistrat de 45 de minute pentru profesioniști IT. Primești un link pe care îl trimiți oricărui recruiter.",
       "factsLabel": "Pe scurt",
       "fact1": "45 de minute",
-      "fact2": "Engleză, germană sau română",
-      "fact3": "Gratuit"
+      "fact2": "Engleză",
+      "fact3": "Germană",
+      "fact4": "Română",
+      "fact5": "Gratuit"
     },
     "problem": {
       "title": "Te-ai prezentat deja de 7.465 de ori.",

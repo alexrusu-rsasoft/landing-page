@@ -861,8 +861,10 @@
       "textShort": "A 45-minute recorded interview for IT professionals. You get a link you can send to any recruiter.",
       "factsLabel": "At a glance",
       "fact1": "45 minutes",
-      "fact2": "English, German or Romanian",
-      "fact3": "Free"
+      "fact2": "English",
+      "fact3": "German",
+      "fact4": "Romanian",
+      "fact5": "Free"
     },
     "problem": {
       "title": "You've introduced yourself 7,465 times.",

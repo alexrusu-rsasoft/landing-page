@@ -861,8 +861,10 @@
       "textShort": "Ein aufgezeichnetes 45-Minuten-Interview für IT-Fachkräfte. Ihren Link senden Sie jedem Recruiter.",
       "factsLabel": "Auf einen Blick",
       "fact1": "45 Minuten",
-      "fact2": "Englisch, Deutsch oder Rumänisch",
-      "fact3": "Kostenlos"
+      "fact2": "Englisch",
+      "fact3": "Deutsch",
+      "fact4": "Rumänisch",
+      "fact5": "Kostenlos"
     },
     "problem": {
       "title": "Sie haben sich schon 7.465 Mal vorgestellt.",
